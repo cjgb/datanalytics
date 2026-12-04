@@ -3,9 +3,8 @@ author: Carlos J. Gil Bellosta
 categories:
 - estadística
 - números
-date: 2012-08-30 07:18:47+00:00
-draft: false
-lastmod: '2026-10-12'
+date: 2012-08-30
+lastmod: '2026-12-04'
 related:
 - 2014-11-28-como-no-tengo-tiempo-voy-a-publicar-una-chorrada-y-una-coda.md
 - 2012-03-07-esperanzador-no-varianzador.md
@@ -32,7 +31,7 @@ Los lectores de esta bitácora ya conocen los problemas que plantea la varianza 
 
 Creo por tanto que comparar, por ejemplo, los resultados del [informe PISA](http://es.wikipedia.org/wiki/Informe_PISA) de Aragón y Finlandia es legítimo. Y sería altamente significativo —aunque hoy por hoy, pura ciencia ficción— que el primero superase al segundo. Además, son los países europeos (y no las regiones dentro de esos países) las unidades que operan como medidas de comparación en nuestro imaginario y con los que planteamos esas sanas rivalidades que nos invitan al análisis de conciencia y, a veces, incluso, al propósito de enmienda.
 
-Y cierro la entrada con dos reflexiones. La primera, trata sobre cómo debería tal vez haber planteado el artículo su autor. En primer lugar, la esperanza de vida es un indicador que está muy ligado a otros, como ilustra la siguiente captura de pantalla de [Gapminder](http://www.gapminder.org/):
+Y cierro la entrada con dos reflexiones. La primera trata sobre cómo debería tal vez haber planteado el artículo su autor. En primer lugar, la esperanza de vida es un indicador que está muy ligado a otros, como ilustra la siguiente captura de pantalla de [Gapminder](http://www.gapminder.org/):
 
 ![](/img/2012/08/gapminder.png#center)
 

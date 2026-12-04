@@ -4,8 +4,7 @@ categories:
 - estadística
 - r
 date: 2011-01-18 09:51:44+00:00
-noindex: true
-lastmod: '2026-09-26'
+lastmod: '2026-12-04'
 related:
 - 2010-08-21-r-en-yotube-y-facebook.md
 - 2012-07-26-hemos-cerrado-el-curso-basico-de-r.md
@@ -22,7 +21,7 @@ url: /2011/01/18/navegando-por-ahi-un-otro-curso-de-estadistica-con-r/
 
 Navegando por ahí he dado con otro [curso de R y otro blog muy interesante](http://luiscayuela.blogspot.com/). Para facilitar la búsqueda a mis lectores, les dejo acá los enlaces directos a los distintos capítulos [^1]:
 
-1. Introduccion a R
+1. Introducción a R
 2. Modelos lineales
 3. Modelos lineales generalizados
 4. Diseño de experimentos
@@ -31,4 +30,4 @@ Navegando por ahí he dado con otro [curso de R y otro blog muy interesante](htt
 
 ¡Buena lectura!
 
-[^1]: El contenido, desgraciadamente, ha desparecido.
+[^1]: El contenido, desgraciadamente, ha desaparecido.

@@ -4,7 +4,7 @@ categories:
 - estadística
 date: 2019-02-06 08:13:06+00:00
 noindex: true
-lastmod: '2026-02-23'
+lastmod: '2026-12-04'
 related:
 - 2020-11-18-la-cocina-para-anumeristas-y-conspiranoicos.md
 - 2018-10-01-acerca-del-cis-y-la-cocina.md
@@ -22,4 +22,4 @@ title: '"Cocinas electorales" con encuestas muy sesgadas'
 url: /2019/02/06/cocinas-electorales-con-encuestas-muy-sesgadas/
 ---
 
-Muchos hablan de las _cocinas_ de la que salen los resultados de las encuestas electorales pero pocos las han visto. ¿Qué ocurre en ellas y qué problemas tratan de resolver? Lee _[Forecasting elections with non-representative polls](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/04/forecasting-with-nonrepresentative-polls.pdf)_ y lo verás (bien hecho, no a lo Tezanos _el Metodólogo_).
+Muchos hablan de las _cocinas_ de las que salen los resultados de las encuestas electorales pero pocos las han visto. ¿Qué ocurre en ellas y qué problemas tratan de resolver? Lee [_Forecasting elections with non-representative polls_](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/04/forecasting-with-nonrepresentative-polls.pdf) y lo verás (bien hecho, no a lo Tezanos _el Metodólogo_).

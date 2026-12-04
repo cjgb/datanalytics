@@ -3,7 +3,7 @@ author: Carlos J. Gil Bellosta
 categories:
 - economía
 date: 2022-12-08
-lastmod: '2026-09-04'
+lastmod: '2026-12-04'
 related:
 - 2011-11-25-escalas-logaritimicas-puede-pero.md
 - 2023-01-24-funciones-enlace.md
@@ -38,7 +38,7 @@ Pero si los datos y los modelos están sujetos a tanta incertidumbre que son inc
 
 ¿Qué tipo de recomendaciones pueden extraerse de esos modelos? ¿Qué tipo de certeza pueden esgrimir sus creadores?
 
-¿Y si dejamos de hablar de la PTF y pasamos a pensar, no sé, otros asuntos? ¿Cómo de chico debería ser un _razonable escepticismo_?
+¿Y si dejamos de hablar de la PTF y pasamos a pensar, no sé, en otros asuntos? ¿Cómo de chico debería ser un _razonable escepticismo_?
 
 A todo esto, ¿alguien ve _crecimiento exponencial_ en el siguiente gráfico (extraído de [aquí](https://www.funcas.es/articulos/productividad-y-reformas-estructurales-esa-es-la-cuestion/))?
 

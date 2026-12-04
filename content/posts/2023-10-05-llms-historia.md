@@ -3,7 +3,7 @@ author: Carlos J. Gil Bellosta
 categories:
 - ciencia de datos
 date: 2023-10-05
-lastmod: '2026-09-04'
+lastmod: 2026-12-04
 related:
 - 2016-08-29-la-consejeria-de-empleo-de-la-funcion-general-de-la-comunidad-autonoma-de-ordenacion-provincia-de-la-audiencia-profesional.md
 - 2024-10-17-interpretacion-modelos.md
@@ -14,11 +14,11 @@ tags:
 - ciencia de datos
 - llms
 - nlp
-title: 'LLMs en perspectiva '
+title: 'LLMs en perspectiva'
 url: /2023/10/03/llms-dialectica/
 ---
 
-### I.
+### I
 
 Llevamos muchos años ---muchos más de los que la mayoría de la gente piensa--- detrás de mecanismos del tipo
 
@@ -28,7 +28,7 @@ donde $h$ es una _historia_ y $x$ es una continuación suya _coherente_ con $h$.
 
 > IN NO IST LAT WHEY CRATICT FROURE BIRS GROCID PONDENOME OF DEMONSTURES OF THE REPTAGIN IS REGOACTIONA OF CRE
 
-se construyó en 1948 usando un procedimiento básico: $h$ son dos caracteres y $x$ es otro caracter que se elige al azar de acuerdo cierta probabilidad condicional $P(x | h)$ que se estima a partir de frecuencias observadas en un determinado corpus.
+se construyó en 1948 usando un procedimiento básico: $h$ son dos caracteres y $x$ es otro caracter que se elige al azar de acuerdo con cierta probabilidad condicional $P(x | h)$ estimada a partir de frecuencias observadas en un determinado corpus.
 
 ¿Y si, en lugar de caracteres, se usan palabras completas? Pues se pueden construir cadenas como
 
@@ -38,7 +38,7 @@ Los lectores más sofisticados de estas páginas estarán intuyendo que dichos m
 [_A Mathematical Theory of Communication_](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf)
 que publicó Claude Shannon nada menos que en 1948 y cuya lectura se recomienda muy encarecidamente: es mucho más provechosa que, p.e., seguir la abochornante actualidad del siglo que corre.
 
-### II.
+### II
 
 Una pequeña digresión: Inspirado por esos resultados, alentado por una buena gente y aprovechando la ocasión del centenario de la publicación de las Novelas Ejemplares, en 2014 creé
 [_El escritor eXemplar_](/2014/03/13/el-escritor-exemplar/),
@@ -46,8 +46,7 @@ una cuenta de Twitter en la que a partir de lo que hoy llamaríamos un _prompt_ 
 
 El algoritmo es esencialmente el de Shannon con algunas pequeñas modificaciones para pulir las inevitables aristas que aparecen cuando se busca adaptar una teoría tal cual a un ejemplo concreto.
 
-
-### III.
+### III
 
 En el artículo de Shannon se comparan los dos modelos de la sección anterior y que, recuérdese, utilizan $h$ de tamaño dos, con otros que las tienen de tamaños uno y cero. La diferencia en los resultados es notable:
 
@@ -61,8 +60,7 @@ Es inevitable pensar que aumentando el tamaño del histórico $h$ se podrían co
 
 ¿La solución? La de siempre: modelar. Recuérdese ---cosa que la estadística está contada de tal manera que parece pensada para que nos olvidemos de ello--- que un modelo no es otra cosa que una aproximación a $P(Y | X)$.
 
-
-### IV.
+### IV
 
 Utilizando modelos ---en este caso, redes neuronales recurrentes--- preparé en el verano de 2016
 [este pequeño ejemplo](/2016/08/29/la-consejeria-de-empleo-de-la-funcion-general-de-la-comunidad-autonoma-de-ordenacion-provincia-de-la-audiencia-profesional/). Caracter a caracter y con el texto de todo un año del BOE, llegué a generar textos como
@@ -71,10 +69,10 @@ Utilizando modelos ---en este caso, redes neuronales recurrentes--- preparé en 
 
 No sé qué tamaño tenía la red; solo sé que la entrené en un portátil de aquella época, sin GPU y en no mucho tiempo.
 
-Los distintos GPTs y el resto de los LLMs no dejan de ser variaciones de un mismo tema: parametrizaciones económicas de probabilidades condicionales discretas _descomunales_. Que, por eso mismo, producen secuencias de caracteres, tokens o palabras que entendemos adecuadamente correlacionadas con su histórico (incluyendo el _prompt_). No hay nada de particular ---y mucho menos, mágico--- en los _transformers_: dentro de unos años los conoceremos como una de las primeras tecnologías que tuvimos para _comprimir_ eficazmente la probabilidad condicional subyacente. De hecho, ya se oye hablar de una alternativa a ellos: [RetNet](https://arxiv.org/abs/2307.08621). Llegarán más y ninguno dejará de ser, en el fondo, una manera ingeniosa de aproximar empaquetar en unos cuantos GB una tabla de probabilidades enorme.
+Los distintos GPTs y el resto de los LLMs no dejan de ser variaciones de un mismo tema: parametrizaciones económicas de probabilidades condicionales discretas _descomunales_. Que, por eso mismo, producen secuencias de caracteres, tokens o palabras que entendemos adecuadamente correlacionadas con su histórico (incluyendo el _prompt_). No hay nada de particular ---y mucho menos, mágico--- en los _transformers_: dentro de unos años los conoceremos como una de las primeras tecnologías que tuvimos para _comprimir_ eficazmente la probabilidad condicional subyacente. De hecho, ya se oye hablar de una alternativa a ellos: [RetNet](https://arxiv.org/abs/2307.08621). Llegarán más y ninguno dejará de ser, en el fondo, una manera ingeniosa de aproximar y empaquetar en unos cuantos GB una tabla de probabilidades enorme.
 
 
-### IV.
+### IV
 
 Es comprensible que GPT-2 y lo que vino después, particularmente tras la publicación de ChatGPT, fuese para muchos algo nuevo, casi inexplicable, que rebosa los lindes de la disciplina en la que se fraguó y exija una conceptualización de otra índole; filosófica, si se me permite. Que no me interesa mayormente, pero que sigo de reojo por si me salpica.
 

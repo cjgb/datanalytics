@@ -2,9 +2,8 @@
 author: Carlos J. Gil Bellosta
 categories:
 - consultoría
-date: 2011-04-25 07:09:54+00:00
-draft: false
-lastmod: '2025-04-07'
+date: 2011-04-25
+lastmod: '2026-12-04'
 related:
 - 2015-06-05-herramientas-y-consejos-para-avanzar-en-tu-carrera.md
 - 2013-11-27-cuatro-principios-para-tomar-mejores-decisiones.md
@@ -17,9 +16,9 @@ title: Seis consejos para quienes aspiran a la excelencia
 url: /2011/04/25/seis-consejos-para-quienes-aspiran-a-la-excelencia/
 ---
 
-Esta bitácora tiene aspiraciones de excelencia (aunque no siempre lo consigue: por ejemplo, en esta entrada utiliza excelencia de una manera que es un calco del inglés incorrecto en español). De ahí que nos interese siempre estar al tanto de técnicas que nos ayuden a superarnos.
+Esta bitácora tiene aspiraciones de excelencia (aunque no siempre lo consigue: por ejemplo, en esta entrada utiliza «excelencia» de una manera que es un calco del inglés incorrecto en español). De ahí que nos interese siempre estar al tanto de técnicas que nos ayuden a superarnos.
 
-Así, de las bitácoras del Harvard Business Review extraemos estos [seis consejos](https://www.fastcompany.com/1686337/six-keys-being-excellent-anything) que deberían servir a quien apunte más arriba que a lo que nos invita la mediocridad del ambiente:
+Así, de las bitácoras del Harvard Business Review extraemos estos [seis consejos](https://www.fastcompany.com/1686337/six-keys-being-excellent-anything) que deberían servir a quien apunte más arriba de a lo que nos invita la mediocridad del ambiente:
 
 * Persigue aquello que amas, puesto que la pasión es un motivador increíble.
 * Comienza por las partes más difíciles.

@@ -4,8 +4,7 @@ categories:
 - estadística
 - probabilidad
 date: 2012-05-10 06:46:30+00:00
-draft: false
-lastmod: '2026-10-22'
+lastmod: '2026-12-04'
 related:
 - 2012-05-09-modelos-exponenciales-para-grafos-aleatorios-i-motivacion.md
 - 2012-05-18-modelos-exponenciales-para-grafos-aleatorios-y-iii-inferencia.md
@@ -25,7 +24,7 @@ Ayer dejamos abierto el [problema de la inferencia en grafos](https://datanalyti
 
 El planteamiento es análogo al que se hace con las series temporales: no es tan importante la serie en sí como el hecho de que pueda probarse que obedece a un modelo autorregresivo, ARIMA, etc.
 
-Una serie amplia de modelos de grafos aleatorios caen dentro de los llamados modelos exponenciales. Fijado el número de vértices, la probabilidad de observar el grafo $y$ (puede suponerse que) es
+Una serie amplia de modelos de grafos aleatorios cae dentro de los llamados modelos exponenciales. Fijado el número de vértices, la probabilidad de observar el grafo $y$ (puede suponerse que) es
 
 $$ P(Y = y) = c \exp \left( \sum_A \eta_A g_A(y) \right)$$
 

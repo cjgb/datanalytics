@@ -3,7 +3,7 @@ author: Carlos J. Gil Bellosta
 categories:
 - cortos
 date: 2024-09-03
-lastmod: '2026-10-12'
+lastmod: '2026-12-04'
 related:
 - 2024-07-18-cortos-llms.md
 - 2024-04-19-cortos.md
@@ -18,8 +18,6 @@ title: Unas cuantas aplicaciones de los LLMs
 url: /2024/09/03/cortos-llms/
 ---
 
-En la entrada de hoy recopilo unas cuantas aplicaciones de los LLMs.
-
 Enlazo una [entrevista a Tyler Cowen](https://www.youtube.com/watch?v=5JZtPE8LU-4) discutiendo cómo usa los GPTs. Según extrae NotebookLM de su transcripción, sus principales casos de uso son:
 
 - Investigar hechos históricos oscuros.
@@ -27,10 +25,10 @@ Enlazo una [entrevista a Tyler Cowen](https://www.youtube.com/watch?v=5JZtPE8LU-
 - Obtener información sobre menús en restaurantes en el extranjero.
 - Identificar plantas y pájaros.
 - Comprender temas complejos y generar preguntas para entrevistas.
-- Obtener información a partir de los diarios personales.
+- Obtener información a partir de diarios personales.
 - Entender las necesidades de su perro.
 
-[Aquí](https://simonwillison.net/2023/Aug/27/wordcamp-llms/), una charla de Simon Willison sobre LLMs en general y sus aplicaciones en particular.
+[Una charla de Simon Willison sobre LLMs en general y sus aplicaciones en particular](https://simonwillison.net/2023/Aug/27/wordcamp-llms/).
 
 Nicholas Carlini explica [aquí](https://nicholas.carlini.com/writing/2024/how-i-use-ai.html) (con ejemplos) sus principales casos de uso:
 
@@ -41,7 +39,7 @@ Nicholas Carlini explica [aquí](https://nicholas.carlini.com/writing/2024/how-i
 - Realizar tareas monótonas y aburridas
 - Etc.
 
-Alex Albert [recomendando](https://x.com/alexalbert__/status/1824136151701360756) usar ejemplos en las _queries_; de todos los trucos, sostiene, es el más efectivo con diferencia.
+Alex Albert [recomienda usar ejemplos en las _queries_](https://x.com/alexalbert__/status/1824136151701360756); de todos los trucos, sostiene, es el más efectivo con diferencia.
 
 LLMs para [reordenar resultados de búsqueda por relevancia](https://x.com/dzhng/status/1822380811372642378).
 

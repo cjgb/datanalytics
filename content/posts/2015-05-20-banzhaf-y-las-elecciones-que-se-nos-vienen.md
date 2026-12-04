@@ -4,8 +4,7 @@ categories:
 - estadística
 - números
 date: 2015-05-20 08:13:56+00:00
-draft: false
-lastmod: '2026-09-04'
+lastmod: '2026-12-04'
 related:
 - 2012-04-04-de-dhondt-a-banzhaf.md
 - 2015-12-22-coaliciones-de-banzhaf-en-el-20d.md
@@ -75,7 +74,6 @@ banzhaf( escannos )
 # 0.50       0.50       0.50       0.75
 ```
 
-
 De acuerdo con alguna de esas encuestas sobre los resultados para el ayuntamiento de Madrid que van a ser papel mojado en unos días,
 
 
@@ -100,11 +98,9 @@ banzhaf(escannos)
 # 0.50       0.50       0.50       0.75
 ```
 
-
 Nota para mis lectores de dentro de unos años a los que tal vez ya no suenen las siglas "AM": se refieren a [esto](http://es.wikipedia.org/wiki/Ahora_Madrid). Lo que pasó del pasado desde el que escribo a tu hoy es lo de siempre. A todo esto, ¿ya tenéis coches voladores?
 
 Finalmente, usando datos de otras encuestas para Barcelona, tenemos
-
 
 ```r
 escannos <- c(10,9,6,5,5,5,2)

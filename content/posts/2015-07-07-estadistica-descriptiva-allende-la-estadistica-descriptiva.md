@@ -3,8 +3,7 @@ author: Carlos J. Gil Bellosta
 categories:
 - estadística
 date: 2015-07-07 08:13:16+00:00
-draft: false
-lastmod: '2025-04-07'
+lastmod: '2026-12-04'
 related:
 - 2017-11-21-primeros-principios-para-la-estadistica-descriptiva.md
 - 2017-10-05-las-cosas-son-azules-las-personas-son-rosas-dicen-algunos-sicologos.md
@@ -28,8 +27,8 @@ Como fuere, después de analizar con detenimiento un modelo estadístico bien co
 
 Los autores omiten una variable tremendamente explicativa: el tipo de delito cuya condena se indulta. No hay que ser particularmente perspicaz para darse cuenta de que, según [el gráfico que aparece en este estudio de la Fundación Civio](http://elindultometro.es/2013/02/27/los-mas-rapidos-a-este-lado-de-los-pirineos.html), esa variable es muy predictora.
 
-Concluyen los autores del estudio cosas tan peregrinas como que a las mujeres se les indulta más rápido que a los hombres. Y yo digo: ¿y si esa relación se da a través de la distinta proporción en que hombres y mujeres cometen determinado tipo de delitos y la distinta celeridad en que estos conceden según aquel?
+Concluyen los autores del estudio cosas tan peregrinas como que a las mujeres se las indulta más rápido que a los hombres. Y yo digo: ¿y si esa relación se da a través de la distinta proporción en que hombres y mujeres cometen determinado tipo de delitos y la distinta celeridad con que estos conceden según aquel?
 
 Lo siento, pero ese estudio, si aporta algún tipo de información descriptiva sobre el conjunto de datos en cuestión, lo hace de casualidad.
 
-**Nota:** y no es esa la cuestión más preocupante del estudio. Hay otras como, por ejemplo, el sesgo que puede haber introducido su muy peculiar construcción del universo de datos. Pero esa es otra historia.
+**Nota:** No es esa la cuestión más preocupante del estudio. Hay otras como, por ejemplo, el sesgo que puede haber introducido su muy peculiar construcción del universo de datos. Pero esa es otra historia.
