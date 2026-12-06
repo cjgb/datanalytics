@@ -1,0 +1,85 @@
+/* Shared stylesheet for all course pages (index, lessons, glossary).
+   Linked with a relative path, so pages still open directly from disk (file://). */
+
+/* ---- Page ---- */
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:980px;margin:20px auto;padding:0 16px;line-height:1.55;color:#1d1d1f;background:#fbfbfa}
+a{color:#0a6c2e}
+h1{font-size:1.9em}
+h2{border-top:3px solid #1d1d1f;padding-top:10px;margin-top:28px}
+header{border-bottom:3px solid #1d1d1f;padding-bottom:8px}
+
+/* ---- Content boxes: .def = definition, .thm = result/method, .warn = pitfall ---- */
+.box{border:1px solid #d0d0d0;background:#fff;padding:14px;border-radius:10px;margin:12px 0}
+.box>h2:first-child{border-top:0;padding-top:0;margin-top:0}
+.def{border-left:6px solid #0a6c2e}
+.thm{border-left:6px solid #b35400}
+.warn{border-left:6px solid #b00020}
+.small{font-size:.9em;color:#444}
+
+/* ---- Code ---- */
+code,pre{background:#efefec;padding:2px 6px;border-radius:5px}
+pre{overflow:auto;padding:10px}
+
+/* ---- Tables ---- */
+table{border-collapse:collapse;width:100%;font-size:.92em}
+th,td{border:1px solid #bbb;padding:4px 8px;text-align:left}
+th{background:#eee}
+
+/* ---- Interactive tools ---- */
+canvas{border:1px solid #999;background:#fff;width:100%;border-radius:6px}
+button{padding:7px 12px;margin:4px;border-radius:8px;border:1px solid #888;background:#fff;cursor:pointer}
+button.on{background:#1d1d1f;color:#fff}
+.tabs button{margin-right:6px}
+label{display:inline-block;margin:6px 12px 6px 0}
+input[type=range]{width:200px}
+input[type=number]{width:90px}
+
+/* ---- Layout ---- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+
+/* ---- Solutions ---- */
+details{margin:6px 0}
+summary{cursor:pointer;font-weight:bold}
+
+/* ---- Lesson structure (overview, prompts, navigation) ---- */
+.crumbs{font-size:.9em;color:#444}
+.lead{font-size:1.08em}
+.overview{border-left:6px solid #1d1d1f;background:#fff}
+.overview h3{margin:.4em 0 .2em;font-size:1.02em}
+.overview ul,.overview ol{margin-top:.2em;padding-left:1.3em}
+.try{border:1px dashed #0a6c2e;background:#f3f8f4;border-radius:8px;padding:8px 12px;margin:-4px 0 14px;font-size:.95em}
+.further{background:#f6f6f3}
+.beyond{border-left:6px solid #0072B2}                 /* "Beyond medicine": the same ideas in engineering, finance, ... */
+.pager{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ccc;margin-top:28px;padding-top:10px}
+.gloss dt{font-weight:bold;margin-top:10px}
+.gloss dd{margin:2px 0 0 18px}
+.gloss dd .small a{margin-right:6px}
+
+/* ---- Small screens ---- */
+.box{overflow-x:auto}                         /* wide tables and canvases scroll inside their box */
+@media(max-width:700px){
+  body{padding:0 10px}
+  h1{font-size:1.5em}
+  h2{font-size:1.25em}
+  .box{padding:10px}
+  label{display:block;margin:8px 0}
+  input[type=range]{width:100%}
+  canvas{min-width:560px}                      /* keeps canvas text legible; scroll sideways to see all of it */
+  table{font-size:.85em}
+  .pager{flex-direction:column}
+}
+
+/* ---- Keyboard focus ---- */
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #0072B2;outline-offset:2px}
+
+/* ---- Mathematical notation: typeset by KaTeX when the pages are built (assets/katex/katex.min.css) ---- */
+.katex-display{margin:.6em 0;overflow-x:auto;overflow-y:hidden}
+
+/* ---- Paragraphs inside boxes, prompts, list items and solutions (the pages are generated from Markdown) ---- */
+.box>p:first-child,.try>p:first-child,li>p:first-child,dd>p:first-child{margin-top:0}
+.box>p:last-child,.try>p:last-child,li>p:last-child,details>p:last-child,dd>p:last-child{margin-bottom:0}
+li>p{margin:.35em 0}
+details>p{margin:.45em 0}
+details>summary+p,details>summary+pre{margin-top:.2em}
+.try>p{margin:.4em 0}

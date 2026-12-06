@@ -46,3 +46,7 @@ Esta página es un listado de algunos recursos creados por Carlos J. Gil Bellost
 - [Charla sobre la teoría de la decisión](/charlas/charla_konference_decisiones_201811/charla_konference_decisiones_201811.html) más allá del RMSE en 2018
 - [Charla sobre el _stack_ analítico](/charlas/charla_stack_analitico/charla_stack_analitico_201705.html)
 - [Charla sobre las diferencias entre estadística y ciencia de datos](/charlas/estadistica_ciencia_datos)
+
+## Otros rescursos
+
+- Un [curso de análisis de la supervivencia](/survival_analysis_guide).
