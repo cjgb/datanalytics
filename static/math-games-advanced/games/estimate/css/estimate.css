@@ -1,0 +1,7 @@
+/* Estimate!'s own look, on top of the Number Squad house style and the shared mission screen
+   (../../shared/house.css, ../../shared/game.css). */
+
+/* Zoom's colours: yellow and black */
+:root { --meter-a: #fab005; --meter-b: #ffd43b; }
+.topbar { background: var(--dots-light), #c77700; }
+.answer-input::placeholder { font-size: 22px; } /* "about…" */

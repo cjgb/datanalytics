@@ -1,0 +1,83 @@
+/* The cast (shared/cast.js): one set of moods for every Number Squad hero.
+   A hero is <span class="ma-char char-nova mood-idle"><svg class="c-svg">…</svg></span>;
+   its size is the width of .ma-char (the drawing keeps its 160 x 240 shape). */
+
+.ma-char { display: inline-block; width: 120px; flex: none; line-height: 0; vertical-align: bottom; }
+.c-svg { width: 100%; height: auto; display: block; overflow: visible; }
+/* transform-origin values in the drawings are in drawing units (see the style attributes) */
+.c-svg g, .c-svg path { transform-box: view-box; }
+
+/* ---------- idle: a steady hero stance, breathing, blinking, the cape moving in the wind ---------- */
+.c-body { animation: c-breathe 3s ease-in-out infinite; }
+@keyframes c-breathe { 50% { transform: translateY(-2px); } }
+
+.c-cape { animation: c-cape 2.6s ease-in-out infinite; }
+@keyframes c-cape {
+  0%, 100% { transform: skewX(0deg); }
+  50% { transform: skewX(-3deg) scaleX(1.03); }
+}
+.c-ponytail { animation: c-ponytail 2.6s ease-in-out infinite; }
+@keyframes c-ponytail { 50% { transform: rotate(-4deg); } }
+
+.c-eyes-open { transform-box: fill-box !important; transform-origin: center; animation: c-blink 4.6s infinite; }
+@keyframes c-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+.c-eyes-happy, .c-sweat, .c-mouth-grin, .c-mouth-oops { display: none; }
+.c-pupil { transition: transform 0.3s; }
+.c-head { transition: transform 0.3s; }
+.c-arm { transition: transform 0.25s; }
+
+/* ---------- happy: ^ ^ eyes, a grin, the fist up ---------- */
+.ma-char.mood-happy .c-eyes-open, .ma-char.mood-cheer .c-eyes-open { display: none; }
+.ma-char.mood-happy .c-eyes-happy, .ma-char.mood-cheer .c-eyes-happy { display: inline; }
+.ma-char.mood-happy .c-mouth-smile, .ma-char.mood-cheer .c-mouth-smile { display: none; }
+.ma-char.mood-happy .c-mouth-grin, .ma-char.mood-cheer .c-mouth-grin { display: inline; }
+.ma-char.mood-happy .c-body { animation: c-jump 0.5s ease-out 2; }
+.ma-char.mood-happy .c-arm { transform: rotate(var(--raise, -130deg)); }
+
+/* ---------- cheer: jumping, fist pumping (the fist stays up with "reduce motion") ---------- */
+.ma-char.mood-cheer .c-arm { transform: rotate(var(--raise, -130deg)); animation: c-wave 0.3s ease-in-out infinite alternate; }
+.ma-char.mood-cheer .c-body { animation: c-jump 0.6s ease-out infinite; }
+@keyframes c-wave {
+  from { transform: rotate(var(--wave-from, -150deg)); }
+  to { transform: rotate(var(--wave-to, -110deg)); }
+}
+@keyframes c-jump {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-14px); }
+}
+
+/* ---------- oops: head shake, "o" mouth and a drop of sweat ---------- */
+.ma-char.mood-oops .c-head { animation: c-shake 0.5s ease-in-out; transform: rotate(-6deg); }
+.ma-char.mood-oops .c-sweat { display: inline; }
+.ma-char.mood-oops .c-mouth-smile { display: none; }
+.ma-char.mood-oops .c-mouth-oops { display: inline; }
+@keyframes c-shake {
+  20% { transform: rotate(-10deg); }
+  40% { transform: rotate(5deg); }
+  60% { transform: rotate(-8deg); }
+  80% { transform: rotate(2deg); }
+}
+
+/* ---------- think: head tilted, looking up ---------- */
+.ma-char.mood-think .c-head { transform: rotate(7deg); }
+.ma-char.mood-think .c-pupil { transform: translate(1px, -2px); }
+
+/* Echo cheers with his copies flickering beside him */
+.ma-char.char-echo.mood-cheer .c-svg { animation: c-echo-copies 0.6s ease-in-out infinite alternate; }
+@keyframes c-echo-copies {
+  from { filter: drop-shadow(0 0 0 rgba(0, 180, 216, 0)) drop-shadow(0 0 0 rgba(123, 47, 247, 0)); }
+  to { filter: drop-shadow(-16px 0 0 rgba(0, 180, 216, 0.35)) drop-shadow(16px 0 0 rgba(123, 47, 247, 0.3)); }
+}
+
+.c-thing { pointer-events: none; }
+/* gear held in the raised fist stays upright (the arm is turned by --raise) */
+.ma-char.mood-happy .c-outfit-arm .c-thing, .ma-char.mood-cheer .c-outfit-arm .c-thing {
+  transform-box: fill-box; transform-origin: center; transform: rotate(calc(-1 * var(--raise, -130deg)));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-body, .c-cape, .c-ponytail, .c-eyes-open, .ma-char .c-arm, .ma-char .c-head, .ma-char .c-svg { animation: none !important; }
+}

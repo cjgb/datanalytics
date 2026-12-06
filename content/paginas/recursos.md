@@ -25,6 +25,7 @@ Esta página es un listado de algunos recursos creados por Carlos J. Gil Bellost
 - El [juego de la abeja](/tools/bee-bot-game.html) (o _bee-bot_), desarrollado con ayuda de Claude.
 - El [juego de la conquista de la recta numérica](/tools/number-line-conquest-game.html).
 - Un [juego de hablidades matemáticas básicas](/math-games-basic)/index.html) (saltos, ábaco, fracciones).
+- Un [juego de hablidades matemáticas avanzadas](/math-games-advanced)/index.html) (multiplicaciones, divisiones, aproximaciones).
 
 ## Diapositivas y material de charlas y cursos
 

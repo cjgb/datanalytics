@@ -1,0 +1,7 @@
+/* Multi-Step's own look, on top of the Number Squad house style and the shared mission screen
+   (../../shared/house.css, ../../shared/game.css). */
+
+/* Atlas's colours: green and orange */
+:root { --meter-a: #f76707; --meter-b: #ff922b; }
+.topbar { background: var(--dots-light), #2b8a3e; }
+.bar-wrap { max-width: 720px; } /* the step map is wide */

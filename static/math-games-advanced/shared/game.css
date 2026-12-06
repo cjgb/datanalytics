@@ -1,0 +1,133 @@
+/* The mission screen, the same in every Number Squad game (shared/game.js builds it): the
+   start screen's cards, the meter and the rank, the hero and the speech bubble, the mission
+   card, the answer box and the choices. On top of the house style (house.css); each game's
+   own stylesheet adds its colours and its picture. Desktop first: the page fits a laptop
+   screen (1024 x 700 and up) without scrolling; game-compact.css is the tighter layout for
+   smaller screens (each game's index.html says from which height on).
+   A game sets its colours with --meter-a and --meter-b (the meter's stripes), and the top
+   bar's background; these are the house colours. */
+
+:root { --meter-a: var(--red); --meter-b: #f2545f; }
+
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 14px 24px 24px; }
+.too-old { font-size: 22px; background: var(--yellow-light); border: var(--border); padding: 14px 20px; }
+
+/* ---------- the start screen ---------- */
+.start { display: flex; flex-direction: column; align-items: center; gap: 22px; padding-top: 10px; }
+.start-hero { display: flex; align-items: center; gap: 28px; max-width: 920px; }
+.start-char .ma-char { width: 170px; }
+.start-intro { background: var(--paper); border: var(--border); box-shadow: var(--shadow); padding: 18px 26px 14px; position: relative; }
+.start-intro .caption { position: absolute; top: -22px; left: 18px; margin: 0; }
+.start-title {
+  font-family: var(--font-comic); font-weight: 400; letter-spacing: 0.05em;
+  font-size: 44px; line-height: 1.05; margin: 10px 0 8px; color: var(--red);
+  -webkit-text-stroke: 1px var(--ink); text-shadow: 3px 3px 0 var(--ink);
+}
+.start-text { font-size: 18px; line-height: 1.5; margin: 0 0 8px; }
+.starts { display: grid; grid-template-columns: repeat(3, minmax(220px, 270px)); gap: 22px; }
+.start-card {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 18px 14px 16px; cursor: pointer;
+  background: var(--paper); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.start-card:hover { transform: translate(-3px, -3px) rotate(-1deg); box-shadow: 9px 9px 0 var(--ink); }
+.start-card:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+.start-rookie { background: var(--dots), #d7f5e3; }
+.start-agent { background: var(--dots), var(--yellow-light); }
+.start-card.start-hero { background: var(--dots), var(--bad-light); }
+.start-icon { font-size: 34px; line-height: 1; }
+.start-name { font-family: var(--font-comic); font-size: 28px; letter-spacing: 0.05em; }
+.start-example { font-size: 17px; color: var(--ink-soft); }
+
+/* ---------- the meter and the rank ---------- */
+.meter-row { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+.rank {
+  display: flex; align-items: center; gap: 8px; flex: none; min-width: 170px;
+  padding: 6px 14px 4px; background: var(--yellow); border: var(--border); box-shadow: var(--shadow-sm);
+  font-family: var(--font-comic); font-size: 26px; letter-spacing: 0.05em; transform: rotate(-2deg);
+}
+.rank-icon { font-size: 24px; }
+.meter { position: relative; flex: 1; height: 34px; }
+.meter-track { position: absolute; inset: 6px 0; background: var(--paper); border: var(--border-thin); overflow: hidden; }
+.meter-fill {
+  height: 100%; width: 0; transition: width 0.8s ease-out;
+  background: repeating-linear-gradient(-45deg, var(--meter-a) 0 12px, var(--meter-b) 12px 24px);
+  border-right: 3px solid var(--ink);
+}
+.meter-marks { position: absolute; inset: 0; pointer-events: none; }
+.meter-mark {
+  position: absolute; top: 50%; transform: translate(-50%, -50%);
+  width: 30px; height: 30px; display: grid; place-items: center; font-size: 16px;
+  background: #e4e0d2; border: 3px solid var(--ink); border-radius: 50%; filter: grayscale(1); opacity: 0.75;
+}
+.meter-mark:first-child { transform: translate(0, -50%); }
+.meter-mark.is-reached { background: var(--yellow); filter: none; opacity: 1; }
+.level-name { flex: none; min-width: 190px; font-size: 16px; font-weight: 600; color: var(--ink-soft); text-align: right; }
+
+/* ---------- the stage: the hero on the left, the mission on the right ---------- */
+.stage { display: grid; grid-template-columns: 190px 1fr; gap: 22px; align-items: start; }
+.hero-col { position: sticky; top: 14px; display: flex; justify-content: center; padding-top: 10px; }
+.hero-char { cursor: pointer; }
+.hero-char .ma-char { width: 180px; }
+.main-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.main-col .host { min-height: 74px; }
+.bubble p { margin: 0; }
+.bubble .num { white-space: nowrap; }
+
+/* ---------- the mission card ---------- */
+.mission { position: relative; padding: 26px 28px 18px; background: var(--paper); }
+.mission.is-solved { border-color: var(--good); box-shadow: 6px 6px 0 var(--good); }
+.mission-head { position: absolute; top: -20px; left: 20px; right: 20px; display: flex; align-items: center; gap: 12px; }
+.mission-title { margin: 0; font-size: 24px; transform: rotate(-1.5deg); }
+.mission-tag {
+  font-size: 15px; font-weight: 600; padding: 3px 10px; background: var(--paper);
+  border: var(--border-thin); box-shadow: 2px 2px 0 var(--ink);
+}
+.mission-tag.is-new::after {
+  content: 'NEW!'; margin-left: 8px; padding: 0 6px; background: var(--red); color: #fff;
+  font-family: var(--font-comic); letter-spacing: 0.05em; font-size: 15px;
+}
+.story { font-size: 23px; line-height: 1.6; }
+.story p { margin: 0; }
+.story .question { margin-top: 10px; font-weight: 700; }
+.story .num, .working .num { font-weight: 700; white-space: nowrap; background: linear-gradient(transparent 62%, var(--yellow-light) 62%); padding: 0 2px; }
+.bar-wrap { margin: 14px auto 0; max-width: 660px; }
+/* the game's picture (a bar model, a number line, a step map…): an SVG as wide as the box */
+.bar-wrap > svg { width: 100%; height: auto; display: block; font-family: var(--font); }
+.working { margin: 12px 0 0; font-size: 22px; font-weight: 600; color: var(--good); }
+.mission.is-shown .working { color: var(--blue); }
+
+/* ---------- the answer row ---------- */
+.answer-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; min-height: 72px; }
+.answer-form { display: flex; align-items: center; gap: 10px; }
+.unit { font-size: 30px; font-weight: 700; }
+/* the word after the box says what the answer counts: "[ 5 ] boxes" (a unit, "km", stays big) */
+.unit-noun { font-size: 22px; font-weight: 600; color: var(--ink-soft); }
+.answer-input {
+  width: 210px; height: 62px; padding: 0 16px;
+  font-size: 32px; font-weight: 700; text-align: center;
+  background: var(--paper); border: var(--border); border-radius: var(--radius); box-shadow: inset 3px 3px 0 rgba(21, 18, 43, 0.12);
+}
+.answer-input::placeholder { color: #c9c4b5; }
+.answer-input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-light); }
+.answer-input.is-wrong { border-color: var(--red); background: var(--bad-light); }
+.answer-input.is-right, .answer-input:disabled.is-right { border-color: var(--good); background: var(--good-light); color: var(--ink); }
+.answer-input:disabled { opacity: 1; }
+.choices { display: flex; gap: 14px; flex-wrap: wrap; }
+.choice { position: relative; padding: 12px 22px 12px 36px; }
+.choice-key {
+  position: absolute; left: 8px; top: 6px; font-size: 13px; font-weight: 700; color: var(--ink-soft);
+}
+.choice-noun { font-size: 16px; font-weight: 600; color: var(--ink-soft); }
+/* answers in words (yes / no, "about right?"), not numbers */
+.choices-words .choice { font-size: 21px; padding: 12px 20px 12px 34px; }
+.helps { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.debug {
+  margin: 18px 0 0; padding: 10px 14px; font-size: 13px; line-height: 1.5; white-space: pre-wrap;
+  background: #fff; border: 2px dashed var(--ink-soft);
+}
+
+/* ---------- the top of the meter ---------- */
+.legend-dialog .ma-char { width: 130px; margin: 0 auto 6px; display: block; }

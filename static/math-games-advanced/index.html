@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Number Squad: word-problem missions for children aged about 8 to 10. Join the Squad and crack problems with plus, minus, times, divide, estimating and multi-step plans.">
+<title>Number Squad · Pick a mission!</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+<!-- the Number Squad house style and cast, shared by every game -->
+<link rel="stylesheet" href="shared/fonts.css">
+<link rel="stylesheet" href="shared/house.css">
+<link rel="stylesheet" href="shared/cast.css">
+<link rel="stylesheet" href="home/home.css">
+</head>
+<body>
+
+<!-- Start page of Number Squad. Each game lives in games/<name>/ and opens in a tab of its own;
+     what they share (style, cast, sound, rewards) is in shared/.
+     Plain HTML + a classic script, so double-clicking this file works (no server, no network). -->
+
+<header class="cover">
+  <div class="cover-burst" aria-hidden="true"></div>
+  <p class="cover-issue caption">Issue #1 · Word-problem missions</p>
+  <h1 class="cover-title" aria-label="Number Squad">
+    <span class="cover-word cover-word-1" aria-hidden="true">Number</span>
+    <span class="cover-word cover-word-2" aria-hidden="true">Squad</span>
+  </h1>
+  <p class="cover-tagline">Glitch has scrambled the city's numbers. Read the story, crack the problem, save the day!</p>
+  <span class="cover-hero cover-hero-left" data-cast="nova zoom" aria-hidden="true"></span>
+  <span class="cover-hero cover-hero-right" data-cast="echo atlas" aria-hidden="true"></span>
+</header>
+
+<main>
+  <h2 class="section-title">Pick a mission</h2>
+  <ul class="games">
+
+    <!-- 1 · Plus & Minus: word problems with adding and taking away (Nova) -->
+    <li class="card card-plus-minus">
+      <div class="art" aria-hidden="true">
+        <span class="card-sign">+ −</span>
+        <span class="mascot" data-cast="nova"></span>
+      </div>
+      <h3 class="name">Plus <span class="accent">&amp;</span> Minus</h3>
+      <p class="pitch">Word problems with adding and taking away, with <b>Nova</b>.</p>
+      <p class="taste" aria-hidden="true">Maya had <b>34</b> stickers and got some more. Now she has <b>59</b>…</p>
+      <a class="play" href="games/plus-minus/index.html" target="game-plus-minus"><span class="btn btn-primary btn-big play-btn">▶ Play<span class="sr-only"> Plus &amp; Minus</span></span></a>
+    </li>
+
+    <!-- 2 · Times & Divide: word problems with multiplying and dividing (Echo) -->
+    <li class="card card-times-divide">
+      <div class="art" aria-hidden="true">
+        <span class="card-sign">× ÷</span>
+        <span class="mascot" data-cast="echo"></span>
+      </div>
+      <h3 class="name">Times <span class="accent">&amp;</span> Divide</h3>
+      <p class="pitch">Word problems with multiplying and sharing, with <b>Echo</b>. Leftovers included!</p>
+      <p class="taste" aria-hidden="true"><b>50</b> children, <b>9</b> slices a pizza. How many pizzas are needed?</p>
+      <a class="play" href="games/times-divide/index.html" target="game-times-divide"><span class="btn btn-primary btn-big play-btn">▶ Play<span class="sr-only"> Times &amp; Divide</span></span></a>
+    </li>
+
+    <!-- 3 · Estimate!: rounding and estimating with every operation (Zoom) -->
+    <li class="card card-estimate">
+      <div class="art" aria-hidden="true">
+        <span class="card-sign">≈</span>
+        <span class="mascot" data-cast="zoom"></span>
+      </div>
+      <h3 class="name">Estimate<span class="accent">!</span></h3>
+      <p class="pitch">Round the numbers and get close, fast, with <b>Zoom</b>. Every operation.</p>
+      <p class="taste" aria-hidden="true"><b>58</b> ÷ <b>3</b> + <b>22</b> is about… <b>20</b>, <b>40</b> or <b>80</b>?</p>
+      <a class="play" href="games/estimate/index.html" target="game-estimate"><span class="btn btn-primary btn-big play-btn">▶ Play<span class="sr-only"> Estimate!</span></span></a>
+    </li>
+
+    <!-- 4 · Multi-Step: problems that take two or three steps (Atlas) -->
+    <li class="card card-multi-step">
+      <div class="art" aria-hidden="true">
+        <span class="card-sign">1→2→3</span>
+        <span class="mascot" data-cast="atlas"></span>
+      </div>
+      <h3 class="name">Multi<span class="accent">-</span>Step</h3>
+      <p class="pitch">Big missions that take two or three steps, planned with <b>Atlas</b>.</p>
+      <p class="taste" aria-hidden="true">Zara has <b>€20</b>. She buys <b>3</b> comics at <b>€4.50</b>…</p>
+      <a class="play" href="games/multi-step/index.html" target="game-multi-step"><span class="btn btn-primary btn-big play-btn">▶ Play<span class="sr-only"> Multi-Step</span></span></a>
+    </li>
+
+  </ul>
+
+  <p class="cheer">
+    <span class="cheer-icon" aria-hidden="true">💪</span>
+    Every hero gets it wrong sometimes. Mistakes are how you level up!
+  </p>
+
+  <details class="grownups">
+    <summary>For grown-ups</summary>
+    <div class="grownups-body">
+      <p>Number Squad is a set of short, adaptive word-problem games for children of about 8 to 10. Each game finds the
+        right level by itself: the problems get easier or harder as your child plays, and the help fades as they get better.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Game</th><th scope="col">Math</th><th scope="col">Range</th><th scope="col">Grown-up settings</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">➕ Plus &amp; Minus</th>
+              <td>Word problems solved by adding or taking away: change, parts and whole, comparing; the unknown at the start,
+                the change or the end; extra numbers that aren't needed; euros and cents; quick "trick numbers" (73 + 87)</td>
+              <td>From 34 + 25 up to 10,000 and €100</td>
+              <td>🏁 (top right) picks a new start; add <code>?debug</code> to the address to see the skill levels</td>
+            </tr>
+            <tr>
+              <th scope="row">✖️ Times &amp; Divide</th>
+              <td>Word problems solved by multiplying or dividing: equal groups, rows, sharing, "times as many"; remainders and
+                what they mean (one more bus, only the full boxes, what's left over); euros and cents; quick tricks (× 5 is half
+                of × 10); calculator missions with big numbers</td>
+              <td>From 5 × 7 up to 365 × 24 and 7,560 ÷ 35</td>
+              <td>🏁 (top right) picks a new start; add <code>?debug</code> to the address to see the skill levels</td>
+            </tr>
+            <tr>
+              <th scope="row">≈ Estimate!</th>
+              <td>Rounding to 10, 100, 1,000 and the euro; estimating sums, differences, products, quotients and two operations;
+                "is there enough?"; "is that answer about right?". Options that get closer, then estimates typed in</td>
+              <td>From 47 → 50 up to 4,586 + 2,739 ≈ 7,000 and 58 ÷ 3 + 22 ≈ 40</td>
+              <td>🏁 (top right) picks a new start; add <code>?debug</code> to the address to see the skill levels</td>
+            </tr>
+            <tr>
+              <th scope="row">🔢 Multi-Step</th>
+              <td>Problems that take two or three steps, mixing all four operations and money; a hint for the first step while
+                it's new, none once your child is ready</td>
+              <td>From 34 + 25 − 18 up to 14 × 23 + 9 × 35 and €100 − (4 × €22.25 + €7.75)</td>
+              <td>🏁 (top right) picks a new start; add <code>?debug</code> to the address to see the skill level</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul class="notes">
+        <li><b>Help that fades.</b> At first the hero explains how to solve a problem, draws it as a bar model and offers four answers to
+          pick from. As your child improves, the help moves to a 💡 hint (which costs a star), and then away.</li>
+        <li><b>Feedback on the real mistake.</b> A wrong answer gets a reply about what most likely went wrong (adding instead
+          of taking away, a forgotten carry, a remainder read the wrong way, using a number the question doesn't need…). After two
+          tries, 👀 Show me explains it.</li>
+        <li><b>Stars and hero gear.</b> ⭐⭐ for a problem right first time, ⭐ after a mistake or with a hint. Stars win gear for the hero.</li>
+        <li><b>Quiet by design.</b> No music and no timers: only short sound effects, which 🔔 switches off in every game at once.</li>
+        <li><b>Progress is saved in this browser</b> on this device, separately for each game, and stays when the browser is
+          closed (but not in a private window). There are no accounts, no ads, and nothing is sent over the internet. Works
+          offline: open <code>index.html</code> by double-clicking it.</li>
+        <li><b>Made for a computer</b> with a keyboard and a mouse: answers are typed, and Enter checks them. The last level of
+          Times &amp; Divide asks for a calculator.</li>
+      </ul>
+
+      <!-- what is saved, and deleting it all (home/home.js fills it in; without JavaScript it stays hidden) -->
+      <section id="saved" class="saved" aria-labelledby="savedTitle" hidden>
+        <h3 id="savedTitle" class="saved-title">Saved on this computer</h3>
+        <div class="table-wrap">
+          <table class="saved-table">
+            <thead>
+              <tr><th scope="col">Game</th><th scope="col">Saved progress</th></tr>
+            </thead>
+            <tbody id="savedRows"></tbody>
+          </table>
+        </div>
+        <p class="saved-actions">
+          <button id="deleteAll" class="btn btn-plain btn-small" type="button">🗑️ Delete all saved progress…</button>
+        </p>
+        <div id="deleteConfirm" class="saved-confirm" role="group" aria-labelledby="deleteQuestion" hidden>
+          <p id="deleteQuestion"><b>Delete everything Number Squad has saved in this browser?</b> The stars, hero gear and
+            levels of every game, and the sound setting. Every game starts again from the beginning. This can't be undone.</p>
+          <button id="deleteYes" class="btn btn-primary btn-small" type="button">Yes, delete everything</button>
+          <button id="deleteNo" class="btn btn-plain btn-small" type="button">Cancel</button>
+        </div>
+        <p id="deleteDone" class="saved-done" role="status" hidden></p>
+      </section>
+
+      <p class="credits">Fonts: Bangers and Lexend (SIL Open Font License, see <code>OFL.txt</code>). Code: MIT licence.
+        The heroes are original characters.</p>
+    </div>
+  </details>
+</main>
+
+<script src="shared/cast.js"></script>
+<script src="home/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+/* Times & Divide's own look, on top of the Number Squad house style and the shared mission
+   screen (../../shared/house.css, ../../shared/game.css). */
+
+/* Echo's colours: teal and purple */
+:root { --meter-a: #0f9d8a; --meter-b: #2fbfa9; }
+.topbar { background: var(--dots-light), #0b6e61; }
+.calculator-tag { background: #e9dcff; }

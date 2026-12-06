@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Times &amp; Divide · Number Squad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+<!-- the Number Squad house style, cast and mission screen, shared by every game -->
+<link rel="stylesheet" href="../../shared/fonts.css">
+<link rel="stylesheet" href="../../shared/house.css">
+<link rel="stylesheet" href="../../shared/cast.css">
+<link rel="stylesheet" href="../../shared/game.css">
+<!-- the compact layout for smaller screens (its tallest missions need it below 820 px) -->
+<link rel="stylesheet" href="../../shared/game-compact.css" media="(max-height: 820px), (max-width: 1100px)">
+<!-- Times & Divide's own look -->
+<link rel="stylesheet" href="css/times-divide.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="../../index.html" title="Back to Number Squad">
+    <span class="brand-icon" aria-hidden="true">⚡</span><span>Number Squad <span class="brand-sub">· Times &amp; Divide</span></span>
+  </a>
+  <!-- stars, 🎁 hero gear and the 🔔 toggle are added by ../../shared/game.js -->
+  <div class="topbar-right" id="topbarRight">
+    <button id="restart" class="top-toggle" type="button" aria-label="Choose where to start" title="Choose where to start">🏁</button>
+  </div>
+</header>
+
+<main>
+  <noscript><p class="too-old">This game needs JavaScript. Please turn it on, or try another browser.</p></noscript>
+  <p id="tooOld" class="too-old" hidden>Sorry, this browser is too old for the game. Please open it in an up-to-date
+    Chrome, Edge, Firefox or Safari.</p>
+
+  <!-- first visit (and 🏁): where to start -->
+  <section id="start" class="start" aria-labelledby="startTitle" hidden>
+    <div class="start-hero">
+      <span class="start-char" data-cast="echo" data-mood="cheer"></span>
+      <div class="start-intro">
+        <p class="caption">Mission briefing</p>
+        <h1 id="startTitle" class="start-title">Ready to multiply?</h1>
+        <p class="start-text">I'm <b>Echo</b>. I can split into copies of myself, and share any job out between them. Now I need
+          someone who can crack <b>word problems</b> with <b>times and divide</b>: equal groups, sharing, and what to do with
+          what's <b>left over</b>!</p>
+        <p class="start-text">Pick where to start. Don't worry: the missions get easier or harder by themselves as you play.</p>
+      </div>
+    </div>
+    <div id="starts" class="starts"></div>
+    <button id="resume" class="btn btn-secondary" type="button" hidden>Keep going where I was ▶</button>
+  </section>
+
+  <!-- the missions: added by ../../shared/game.js -->
+</main>
+
+<!-- Plain scripts (not type="module", which browsers block on file:// pages). Order matters. -->
+<!-- shared by every game (../../shared): settings, sound, rewards, effects, cast, UI, and the
+     game machinery: numbers, stories, the adaptive engine, saved progress, the mission screen -->
+<script src="../../shared/settings.js"></script>
+<script src="../../shared/audio.js"></script>
+<script src="../../shared/rewards.js"></script>
+<script src="../../shared/effects.js"></script>
+<script src="../../shared/cast.js"></script>
+<script src="../../shared/ui.js"></script>
+<script src="../../shared/numbers.js"></script>
+<script src="../../shared/stories.js"></script>
+<script src="../../shared/adaptive.js"></script>
+<script src="../../shared/progress.js"></script>
+<script src="../../shared/game.js"></script>
+<!-- Times & Divide -->
+<script src="src/numbers.js"></script>
+<script src="src/stories.js"></script>
+<script src="src/problems.js"></script>
+<script src="src/adaptive.js"></script>
+<script src="src/rewards.js"></script>
+<script src="src/progress.js"></script>
+<script src="src/barModel.js"></script>
+<script src="src/app.js"></script>
+<!-- Written in old-style JavaScript on purpose, so it still runs where the game can't. -->
+<script>
+  window.addEventListener("load", function () {
+    if (!window.__numberSquadStarted) document.getElementById("tooOld").hidden = false;
+  });
+</script>
+</body>
+</html>

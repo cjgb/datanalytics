@@ -1,0 +1,30 @@
+/* The mission screen's compact layout, for smaller laptop screens: a smaller hero, story and
+   bubble, tighter gaps. Each game's index.html loads it with the media query that suits its
+   tallest problems, e.g.
+     <link rel="stylesheet" href="../../shared/game-compact.css" media="(max-height: 780px), (max-width: 1100px)">
+   (games with taller problems, like a "times as many" bar model, switch at 820 px). Every
+   screen 1100 px wide or less gets this layout, so the one-column layout for the narrowest
+   ones is here too, after it. */
+
+main { padding-top: 10px; padding-bottom: 14px; }
+.stage { grid-template-columns: 150px 1fr; gap: 18px; }
+.hero-char .ma-char { width: 140px; }
+.story { font-size: 20px; line-height: 1.5; }
+.story .question { margin-top: 6px; }
+.mission { padding: 22px 22px 12px; }
+.bar-wrap { max-width: 500px; margin-top: 6px; }
+.working { margin-top: 6px; font-size: 20px; }
+.meter-row { margin-bottom: 12px; }
+.main-col { gap: 14px; }
+.main-col .host { min-height: 60px; }
+.bubble { font-size: 18px; min-height: 58px; padding: 8px 18px; gap: 2px; }
+.answer-row { min-height: 62px; }
+.answer-input { height: 56px; }
+
+/* narrower still: one column, without the hero */
+@media (max-width: 900px) {
+  .stage { grid-template-columns: 1fr; }
+  .hero-col { display: none; }
+  .starts { grid-template-columns: 1fr; }
+  .start-hero { flex-direction: column; }
+}
