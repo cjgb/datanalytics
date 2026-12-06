@@ -1,0 +1,78 @@
+/* The cast (shared/cast.js): one set of moods for Bunny, Bear and Captain Pi.
+   A character is <span class="ma-char char-bunny mood-idle"><svg class="c-svg">…</svg></span>;
+   its size is the width of .ma-char (the drawing keeps its 160 x 190 shape). */
+
+.ma-char { display: inline-block; width: 112px; flex: none; line-height: 0; vertical-align: bottom; }
+.c-svg { width: 100%; height: auto; display: block; overflow: visible; }
+/* transform-origin values in the drawings are in drawing units (see the style attributes) */
+.c-svg g, .c-svg path { transform-box: view-box; }
+
+/* ---------- idle: bob, blink, and (Bunny, Bear) an ear twitch now and then ---------- */
+.c-body { animation: c-bob 2.4s ease-in-out infinite; }
+@keyframes c-bob { 50% { transform: translateY(-4px); } }
+
+.c-eyes-open { transform-box: fill-box !important; transform-origin: center; animation: c-blink 4.6s infinite; }
+@keyframes c-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+.c-eyes-happy, .c-sweat, .c-mouth-open { display: none; }
+.c-pupil { transition: transform 0.3s; }
+
+.c-ears { animation: c-twitch 5.5s ease-in-out infinite; }
+@keyframes c-twitch {
+  0%, 86%, 100% { transform: rotate(0); }
+  89% { transform: rotate(-4deg); }
+  92% { transform: rotate(3deg); }
+}
+
+.c-head { transition: transform 0.3s; }
+.c-arm { transition: transform 0.25s; }
+
+/* ---------- talking ---------- */
+.ma-char.is-talking .c-jaw-rotate { animation: c-talk-beak 0.17s ease-in-out infinite alternate; }
+@keyframes c-talk-beak { to { transform: rotate(18deg); } }
+.ma-char.is-talking .c-mouth-closed { display: none; }
+.ma-char.is-talking .c-mouth-open { display: inline; animation: c-talk-mouth 0.17s ease-in-out infinite alternate; }
+@keyframes c-talk-mouth { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+
+/* ---------- happy: ^ ^ eyes, a little jump, arm up ---------- */
+.ma-char.mood-happy .c-eyes-open, .ma-char.mood-cheer .c-eyes-open { display: none; }
+.ma-char.mood-happy .c-eyes-happy, .ma-char.mood-cheer .c-eyes-happy { display: inline; }
+.ma-char.mood-happy .c-body { animation: c-jump 0.5s ease-out 2; }
+.ma-char.mood-happy .c-arm { transform: rotate(var(--raise, -25deg)); }
+
+/* ---------- cheer: jumping and waving ---------- */
+.ma-char.mood-cheer .c-arm { animation: c-wave 0.3s ease-in-out infinite alternate; }
+.ma-char.mood-cheer .c-body { animation: c-jump 0.6s ease-out infinite; }
+@keyframes c-wave {
+  from { transform: rotate(var(--wave-from, -10deg)); }
+  to { transform: rotate(var(--wave-to, -55deg)); }
+}
+@keyframes c-jump {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-14px); }
+}
+
+/* ---------- oops: head shake and a drop of sweat ---------- */
+.ma-char.mood-oops .c-head { animation: c-shake 0.5s ease-in-out; transform: rotate(-8deg); }
+.ma-char.mood-oops .c-sweat { display: inline; }
+@keyframes c-shake {
+  20% { transform: rotate(-12deg); }
+  40% { transform: rotate(6deg); }
+  60% { transform: rotate(-10deg); }
+  80% { transform: rotate(2deg); }
+}
+
+/* ---------- think: head tilted, looking up ---------- */
+.ma-char.mood-think .c-head { transform: rotate(10deg); }
+.ma-char.mood-think .c-pupil { transform: translate(1px, -3px); }
+
+/* ---------- extras ---------- */
+.ma-char.is-rainbow { animation: c-rainbow 0.6s linear infinite; }
+@keyframes c-rainbow { to { filter: hue-rotate(360deg); } }
+.c-thing { pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .c-body, .c-ears, .c-eyes-open, .ma-char .c-arm, .ma-char .c-head { animation: none !important; }
+}

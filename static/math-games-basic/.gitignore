@@ -1,0 +1,21 @@
+.venv
+
+# Dependencies
+node_modules/
+
+# Test output
+test-results/
+playwright-report/
+coverage/
+.nyc_output/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

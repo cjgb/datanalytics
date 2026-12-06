@@ -1,0 +1,180 @@
+/* Bunny Hop's own look, on top of the Math Adventures house style (../../shared/house.css):
+   the number line, hop buttons, growing meter and start cards. Colours that mean something:
+   hops to the right are orange (+), hops to the left purple (−), the start is sunny yellow. */
+
+:root {
+  --right: #ff9f1c;        /* hop right, + */
+  --right-dark: #e07b00;
+  --left: #9d4edd;         /* hop left, − */
+  --left-dark: #7b2cbf;
+  --start: var(--sun);
+  --start-ink: #8a6400;
+  --pink-dark: #c9479f;
+}
+
+html { background: #fff6fb; }
+body {
+  min-height: 100vh;
+  background: linear-gradient(#bfeaff 0%, #e4f6ff 40%, #fff6fb 100%) fixed;
+}
+main { max-width: 980px; margin: 0 auto; padding: 0.8rem 0.8rem 2rem; }
+button { cursor: pointer; user-select: none; -webkit-user-select: none; }
+
+.brand .hop { color: var(--pink-dark); }
+
+/* ---------- the play area ---------- */
+#play, #start {
+  position: relative;
+  background: rgba(255, 255, 255, 0.94);
+  border: var(--border);
+  border-radius: var(--radius-big);
+  box-shadow: var(--shadow);
+  padding: 0.8rem 1rem 1rem;
+  margin-top: 0.4rem;
+}
+
+#equation { text-align: center; font-size: clamp(2.4rem, 8vw, 4rem); font-weight: 700; margin: 0.1rem 0 0.3rem; letter-spacing: 2px; }
+#equation .a { color: var(--start-ink); }
+#equation .b.plus { color: var(--right-dark); }
+#equation .b.minus { color: var(--left); }
+#equation .ans {
+  display: inline-block; min-width: 1.3em; padding: 0 0.2em; border-radius: 16px;
+  background: #f1f1f6; color: #9a97aa; border: 3px dashed #c9c6d6;
+}
+#equation .ans.solved { background: var(--good-light); color: var(--good-dark); border: 3px solid var(--good-dark); animation: pop 0.5s; }
+
+/* the bunny and her speech bubble (the bubble is the house .bubble) */
+.bubble-row { gap: 1.2rem; min-height: 4.4rem; align-items: center; }
+.bubble-row .avatar .ma-char { width: 3.8rem; }
+.avatar { flex: none; cursor: pointer; }
+#bubble { min-height: 3.6rem; padding: 0.5rem 0.9rem; font-size: clamp(1.05rem, 2.6vw, 1.35rem); cursor: pointer; }
+#bubble.pulse { animation: bubble-pop 0.35s ease-out; }
+
+/* ---------- the number line ---------- */
+.scene-wrap { position: relative; margin-top: 0.6rem; }
+#scene {
+  display: block; width: 100%; height: auto; touch-action: manipulation;
+  user-select: none; -webkit-user-select: none;
+  border: var(--border); border-radius: 22px; box-shadow: var(--shadow-sm);
+}
+#scene .tap { cursor: pointer; fill: transparent; }
+#scene .tick-label { font-size: 24px; font-weight: 600; }
+#scene .tick-label.major { font-size: 28px; font-weight: 700; }
+@media (hover: hover) { #scene .tap:hover + .tick-label { fill: var(--sea); } }
+
+/* Bear pops up in the free half of the sky to cheer a solved puzzle */
+.party { position: absolute; top: 4%; width: 13%; z-index: 3; pointer-events: none; animation: party-in 0.5s cubic-bezier(.3, 1.6, .5, 1); }
+.party .ma-char { width: 100%; }
+.party.on-right { right: 2%; }
+.party.on-left { left: 2%; }
+
+/* ---------- controls ---------- */
+.controls { display: flex; justify-content: center; align-items: center; gap: 0.7rem; flex-wrap: wrap; margin-top: 0.8rem; }
+.hops { display: flex; gap: 0.6rem; }
+.hop-btn {
+  width: 5.2rem; height: 5.2rem; border-radius: 50%; font-size: 2.4rem; line-height: 1;
+  border: var(--border); color: #fff; box-shadow: var(--shadow-sm); transition: transform 0.08s;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0;
+  text-shadow: 0 2px 0 rgba(43, 45, 66, 0.35);
+}
+.hop-btn .arr { font-size: 1.3rem; }
+.hop-btn .n { font-size: 1.7rem; font-weight: 700; }
+.hop-btn:hover { transform: translateY(-2px); }
+.hop-btn:active { transform: translateY(3px); box-shadow: 1px 1px 0 var(--ink); }
+.hop-btn.left { background: var(--left); }
+.hop-btn.right { background: var(--right); }
+.hop-btn.left.large { background: var(--left-dark); }
+.hop-btn.right.large { background: var(--right-dark); }
+#next { animation: nudge 1.6s ease-in-out infinite; }
+#hintBtn { border-style: dashed; }
+#hintBtn:disabled { opacity: 0.45; }
+.keys { text-align: center; color: var(--ink-soft); font-size: 0.9rem; margin: 0.6rem 0 0; }
+
+/* ---------- pick the answer ---------- */
+#choices { text-align: center; margin-top: 0.8rem; }
+#choiceButtons { display: flex; justify-content: center; gap: 0.9rem; flex-wrap: wrap; }
+#choiceButtons .choice { font-size: 2rem; min-width: 5.5rem; padding: 0.4rem 1rem; }
+#choiceButtons .choice:disabled { opacity: 0.35; text-decoration: line-through; cursor: default; }
+#choiceButtons .choice.right { color: var(--good-dark); }
+
+/* ---------- the growing meter ---------- */
+#meter { position: relative; padding: 1.8rem 14px 0.3rem; }
+#meter .track { height: 18px; border-radius: 999px; background: #eef0f6; overflow: hidden; border: var(--border-thin); }
+#meter .fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--grass), var(--good)); transition: width 1.2s ease-out; }
+#meter .marks { position: absolute; left: 14px; right: 14px; top: 0; height: 1.6rem; }
+#meter .mark {
+  position: absolute; transform: translateX(-50%); font-size: 1.15rem; line-height: 1.6rem;
+  filter: grayscale(1); opacity: 0.35; transition: opacity 0.6s, filter 0.6s;
+}
+#meter .mark.reached { filter: none; opacity: 1; }
+#meter .mark.current { background: #fff; border-radius: 50%; box-shadow: 0 0 0 3px var(--pink-dark); }
+#meter .mark.pop { animation: markpop 0.9s; }
+@keyframes markpop {
+  0% { transform: translateX(-50%) scale(1); }
+  40% { transform: translateX(-50%) scale(1.8); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+
+#debug {
+  background: #1f1b2e; color: #d8f5d0; font-size: 0.8rem; border-radius: 12px; padding: 0.6rem 0.8rem;
+  white-space: pre-wrap; margin: 0.8rem 0 0; font-family: ui-monospace, monospace;
+}
+.too-old {
+  background: #fff3e0; border: var(--border); border-radius: 16px; padding: 0.8rem 1rem;
+  font-size: 1.1rem; font-weight: 700;
+}
+
+/* ---------- where shall we start? ---------- */
+#start { text-align: center; padding: 1.2rem 1rem 1.4rem; }
+#start .hello { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 1rem; }
+#start .hello .ma-char { width: 5.5rem; }
+#start h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); margin: 0; }
+#starts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.start-btn {
+  border: var(--border); border-radius: 24px; padding: 1rem 0.8rem; background: var(--cream);
+  box-shadow: var(--shadow-sm); transition: transform 0.1s; line-height: 1.25;
+}
+.start-btn:hover { transform: translateY(-3px) rotate(-1deg); }
+.start-btn:active { transform: translateY(3px); box-shadow: 1px 1px 0 var(--ink); }
+.start-btn .icon { font-size: 2.8rem; display: block; }
+.start-btn .name { font-size: 1.6rem; font-weight: 700; display: block; }
+.start-btn .about { color: var(--ink-soft); display: block; }
+.start-btn .example {
+  display: inline-block; margin-top: 0.5rem; font-weight: 700; font-size: 1.25rem;
+  background: #fff; border: var(--border-thin); border-radius: 14px; padding: 0.1rem 0.7rem;
+}
+.start-btn.basic { background: #fff1d6; }
+.start-btn.intermediate { background: #dcf7e6; }
+.start-btn.advanced { background: #efe6ff; }
+#resume { margin-top: 1.2rem; }
+.note { color: var(--ink-soft); font-size: 1rem; margin: 1rem 0 0; }
+
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes party-in { from { transform: scale(0) rotate(-20deg); } to { transform: scale(1) rotate(0); } }
+
+@media (max-width: 600px) {
+  main { padding: 0.5rem 0.4rem 1.5rem; }
+  #play, #start { padding: 0.6rem 0.5rem 0.8rem; border-radius: 24px; }
+  .hop-btn { width: 4.4rem; height: 4.4rem; font-size: 2rem; }
+  .hop-btn .n { font-size: 1.4rem; }
+  .main-controls .answer { order: 3; flex-basis: 100%; display: flex; justify-content: center; }
+  /* three hop sizes = six hop buttons on one row */
+  .main-controls.three-sizes { gap: 0.4rem; }
+  .main-controls.three-sizes .hops { gap: 0.25rem; }
+  .main-controls.three-sizes .hop-btn { width: 3rem; height: 3rem; border-width: 3px; }
+  .main-controls.three-sizes .hop-btn .arr { font-size: 0.8rem; }
+  .main-controls.three-sizes .hop-btn .n { font-size: 1.05rem; }
+  #meter .mark { font-size: 0.95rem; }
+  #choiceButtons .choice { font-size: 1.6rem; min-width: 4.4rem; }
+  .keys { display: none; }
+  .party { width: 18%; }
+  .bubble-row { gap: 1rem; }
+  .bubble-row .avatar .ma-char { width: 3rem; }
+  #scene { border-width: 3px; border-radius: 16px; }
+  #scene .tick-label { font-size: 27px; }
+  #scene .tick-label.major { font-size: 34px; }
+  #bunny .size { transform: scale(1.2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

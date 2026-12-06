@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Fraction Island: a fraction adventure for kids. Slice pizzas, cut cakes, race boats and brew potions with Captain Pi." />
+  <title>Fraction Island — Learn Fractions by Playing</title>
+  <!-- the Math Adventures house style and cast, shared by every game -->
+  <link rel="stylesheet" href="../../shared/fonts.css" />
+  <link rel="stylesheet" href="../../shared/house.css" />
+  <link rel="stylesheet" href="../../shared/cast.css" />
+  <!-- Fraction Island's own look -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/mascot.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+  <link rel="stylesheet" href="css/games.css" />
+</head>
+<body>
+  <div id="app">
+    <main id="screen"></main>
+  </div>
+  <noscript><p style="font-size:24px;padding:40px">Fraction Island needs JavaScript to play.</p></noscript>
+
+  <!--
+    Plain scripts (not ES modules) on purpose: this keeps "double-click index.html"
+    working, because browsers block module scripts on file:// pages.
+    Every file adds itself to one global namespace, FI. Order matters.
+  -->
+  <!-- shared by every game (../../shared): settings, sound, voice, rewards, effects, cast, UI -->
+  <script src="../../shared/settings.js"></script>
+  <script src="../../shared/audio.js"></script>
+  <script src="../../shared/speech.js"></script>
+  <script src="../../shared/rewards.js"></script>
+  <script src="../../shared/effects.js"></script>
+  <script src="../../shared/cast.js"></script>
+  <script src="../../shared/ui.js"></script>
+  <!-- core: pure logic, unit-tested in Node -->
+  <script src="src/core/config.js"></script>
+  <script src="src/core/rng.js"></script>
+  <script src="src/core/fractions.js"></script>
+  <script src="src/core/words.js"></script>
+  <script src="src/core/progress.js"></script>
+  <script src="src/core/prizes.js"></script>
+  <script src="src/games/generators.js"></script>
+  <!-- browser services (thin adapters over the shared ones) -->
+  <script src="src/core/audio.js"></script>
+  <script src="src/core/speech.js"></script>
+  <!-- UI building blocks -->
+  <script src="src/ui/dom.js"></script>
+  <script src="src/ui/effects.js"></script>
+  <script src="src/ui/art.js"></script>
+  <script src="src/ui/mascot.js"></script>
+  <!-- places & mini-games -->
+  <script src="src/games/places.js"></script>
+  <script src="src/games/common.js"></script>
+  <script src="src/games/pizza.js"></script>
+  <script src="src/games/cake.js"></script>
+  <script src="src/games/harbor.js"></script>
+  <script src="src/games/potion.js"></script>
+  <script src="src/games/pirate.js"></script>
+  <!-- screens & app -->
+  <script src="src/screens/title.js"></script>
+  <script src="src/screens/map.js"></script>
+  <script src="src/screens/game.js"></script>
+  <script src="src/screens/grownups.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

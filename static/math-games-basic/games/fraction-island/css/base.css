@@ -1,0 +1,76 @@
+/* Fraction Island's page layout and its own pieces. The house style (design tokens, font,
+   top bar, buttons, bubble, pop-ups, prize box, effects) is in ../../shared/house.css. */
+
+html, body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--sea-light);
+  overflow: hidden;
+  user-select: none;
+}
+
+h1, h2, h3 { margin: 0; }
+
+#app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* the top bar is one row high: the play area below is sized to fit the screen */
+.topbar { height: var(--topbar-h); flex-wrap: nowrap; padding: 0 18px; }
+
+.btn:focus-visible, .choice:focus-visible, .top-toggle:focus-visible { outline: 4px dashed var(--sea); outline-offset: 4px; }
+
+/* ---------- stacked fractions ---------- */
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0 4px;
+}
+.frac .num { border-bottom: 0.12em solid currentColor; padding: 0 0.2em; }
+.frac .den { padding: 0 0.2em; }
+.frac-big { font-size: 44px; }
+.frac-huge { font-size: 64px; }
+
+/* ---------- overlays inside the play screen (results) ---------- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(43, 45, 66, 0.45);
+  display: grid;
+  place-items: center;
+  z-index: 30;
+  animation: fade-in 0.25s ease-out;
+}
+.gu-overlay { position: fixed; z-index: 50; }
+
+/* ---------- pirate battle projectiles ---------- */
+.projectile {
+  position: fixed;
+  left: 0;
+  top: 0;
+  font-size: 44px;
+  margin: -22px 0 0 -22px;
+}
+.projectile-big { font-size: 64px; margin: -32px 0 0 -32px; }

@@ -1,0 +1,309 @@
+/* Landing page of Math Adventures (index.html). Big, friendly and colourful for children of about 6–8.
+   The house style (tokens, font, buttons) and the cast come from ../shared; this file adds the
+   landing page's own layout. Each game card shows its game's hero and colours, so children
+   recognise it when it opens. */
+
+:root { --card-radius: 28px; }
+
+html { background: #fff6e9; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(#9fdcff 0%, #d4efff 38%, #fff6e9 100%);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+button, a { touch-action: manipulation; }
+:focus-visible { outline: 4px solid var(--sea); outline-offset: 3px; }
+
+/* ---------- sky decorations ---------- */
+.sky { position: absolute; inset: 0 0 auto 0; height: 100%; min-height: 100vh; overflow: hidden; pointer-events: none; z-index: 0; }
+
+.sun {
+  position: absolute; top: 26px; right: 6%; width: 110px; height: 110px; border-radius: 50%;
+  background: var(--sun); border: 4px solid var(--ink);
+  box-shadow: 0 0 0 18px rgba(255, 209, 102, 0.35), 0 0 0 38px rgba(255, 209, 102, 0.18);
+  animation: sun-glow 5s ease-in-out infinite;
+}
+
+.cloud {
+  position: absolute; width: 150px; height: 46px; background: #fff; border-radius: 999px; opacity: 0.9;
+  animation: drift 60s linear infinite;
+}
+.cloud::before, .cloud::after { content: ""; position: absolute; background: #fff; border-radius: 50%; }
+.cloud::before { width: 66px; height: 66px; left: 22px; top: -32px; }
+.cloud::after  { width: 52px; height: 52px; left: 74px; top: -22px; }
+.cloud-1 { top: 70px;  left: 6%; }
+.cloud-2 { top: 190px; left: 58%; transform: scale(0.7); animation-duration: 80s; animation-delay: -30s; }
+.cloud-3 { top: 40px;  left: 34%; transform: scale(0.5); animation-duration: 95s; animation-delay: -55s; opacity: 0.75; }
+
+.float {
+  position: absolute; font-weight: 700; font-size: 3.2rem; color: rgba(255, 255, 255, 0.75);
+  text-shadow: 3px 3px 0 rgba(43, 45, 66, 0.12);
+  animation: bob 7s ease-in-out infinite;
+}
+.f1 { top: 16%; left: 4%;  color: rgba(239, 71, 111, 0.35); }
+.f2 { top: 33%; left: 93%; color: rgba(29, 143, 225, 0.35); animation-delay: -2s; }
+.f3 { top: 56%; left: 2%;  color: rgba(6, 214, 160, 0.45); animation-delay: -4s; }
+.f4 { top: 70%; left: 95%; color: rgba(157, 78, 221, 0.3); animation-delay: -1s; }
+.f5 { top: 8%;  left: 26%; color: rgba(255, 159, 28, 0.45); animation-delay: -3s; }
+.f6 { top: 86%; left: 6%;  color: rgba(29, 143, 225, 0.3); animation-delay: -5s; }
+.f7 { top: 22%; left: 72%; color: rgba(6, 214, 160, 0.4); animation-delay: -6s; }
+.f8 { top: 92%; left: 88%; color: rgba(239, 71, 111, 0.3); animation-delay: -2.5s; }
+
+/* ---------- hero ---------- */
+.hero, main { position: relative; z-index: 1; }
+.hero { text-align: center; padding: 2.2rem 1rem 0.6rem; }
+
+.title {
+  margin: 0; font-weight: 700; line-height: 1.05; letter-spacing: 1px;
+  font-size: clamp(2.6rem, 8vw, 5.2rem);
+  display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.35em;
+}
+.title .word { display: inline-flex; }
+.title .word > span {
+  display: inline-block; color: var(--c, var(--coral));
+  -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill;
+  text-shadow: 4px 5px 0 var(--ink);
+  animation: letter-wave 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.12s);
+}
+/* a rainbow of letters, each bobbing a moment after the one before */
+.title .word > span:nth-child(5n+1) { --c: var(--coral); }
+.title .word > span:nth-child(5n+2) { --c: var(--sun); }
+.title .word > span:nth-child(5n+3) { --c: var(--mint); }
+.title .word > span:nth-child(5n+4) { --c: #4cc9f0; }
+.title .word > span:nth-child(5n+5) { --c: #c77dff; }
+.title .word:nth-child(1) > span:nth-child(1) { --i: 0; }
+.title .word:nth-child(1) > span:nth-child(2) { --i: 1; }
+.title .word:nth-child(1) > span:nth-child(3) { --i: 2; }
+.title .word:nth-child(1) > span:nth-child(4) { --i: 3; }
+.title .word:nth-child(2) > span:nth-child(1) { --i: 5; }
+.title .word:nth-child(2) > span:nth-child(2) { --i: 6; }
+.title .word:nth-child(2) > span:nth-child(3) { --i: 7; }
+.title .word:nth-child(2) > span:nth-child(4) { --i: 8; }
+.title .word:nth-child(2) > span:nth-child(5) { --i: 9; }
+.title .word:nth-child(2) > span:nth-child(6) { --i: 10; }
+.title .word:nth-child(2) > span:nth-child(7) { --i: 11; }
+.title .word:nth-child(2) > span:nth-child(8) { --i: 12; }
+.title .word:nth-child(2) > span:nth-child(9) { --i: 13; }
+.title .word:nth-child(2) > span:nth-child(10) { --i: 14; }
+
+.tagline {
+  margin: 1rem auto 0; font-size: clamp(1.25rem, 3vw, 1.7rem); font-weight: 600;
+  display: flex; align-items: center; justify-content: center; gap: 0.6rem; flex-wrap: wrap;
+}
+
+/* ---------- read-aloud buttons ---------- */
+.say {
+  font: inherit; font-size: 1.35rem; line-height: 1; cursor: pointer;
+  width: 2.9rem; height: 2.9rem; border-radius: 50%; padding: 0;
+  background: var(--paper); color: var(--ink); border: 3px solid var(--ink);
+  box-shadow: 2px 3px 0 var(--ink); flex: none;
+  transition: transform 0.15s;
+}
+.say:hover { transform: scale(1.08); }
+.say:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.say.speaking { background: var(--sun); animation: pulse 0.9s ease-in-out infinite; }
+
+/* ---------- game cards ---------- */
+main { max-width: 1200px; margin: 0 auto; padding: 1.2rem 1.2rem 3rem; }
+
+.games {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem;
+}
+
+.card {
+  position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 1rem 1.2rem 1.4rem; border-radius: var(--card-radius);
+  background: var(--card-bg); border: 4px solid var(--card-border);
+  box-shadow: 0 9px 0 var(--card-shadow), 0 18px 34px rgba(43, 45, 66, 0.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover, .card:focus-within {
+  transform: translateY(-6px) rotate(var(--tilt, -0.6deg));
+  box-shadow: 0 15px 0 var(--card-shadow), 0 26px 40px rgba(43, 45, 66, 0.2);
+}
+.card:nth-child(2) { --tilt: 0.6deg; }
+.card:focus-within { outline: 4px solid var(--sea); outline-offset: 4px; }
+.card:has(.say:focus-visible) { outline: none; }
+
+.card > .say { position: absolute; top: 0.8rem; right: 0.8rem; z-index: 2; }
+
+.art {
+  position: relative; width: 100%; height: 172px; margin-bottom: 0.4rem;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.mascot { position: relative; z-index: 1; display: inline-flex; align-items: flex-end; line-height: 0; filter: drop-shadow(0 6px 4px rgba(43, 45, 66, 0.18)); }
+.mascot .ma-char { width: 100%; }
+.prop { position: absolute; }
+
+.name {
+  margin: 0.2rem 0 0; font-size: clamp(1.8rem, 3vw, 2.2rem); font-weight: 700; line-height: 1.1;
+  color: var(--name, var(--ink));
+}
+.name .accent { color: var(--accent); }
+.pitch { margin: 0.45rem 0 0; font-size: 1.22rem; font-weight: 500; line-height: 1.3; max-width: 22em; min-height: 2.6em; }
+
+.taste {
+  margin: 0.8rem 0 0; padding: 0.25rem 1rem; border-radius: 16px;
+  font-size: 1.6rem; font-weight: 700; background: rgba(255, 255, 255, 0.85);
+  border: 3px dashed var(--card-border);
+  display: inline-flex; align-items: center; gap: 0.4rem;
+}
+.taste .q {
+  display: inline-block; min-width: 1.4em; border-radius: 10px; background: var(--accent); color: #fff;
+  animation: q-wiggle 2.4s ease-in-out infinite;
+}
+.frac { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; font-size: 1.15rem; }
+.frac > span:first-child { border-bottom: 3px solid currentColor; padding: 0 0.15em 0.05em; }
+.frac > span:last-child { padding-top: 0.05em; }
+.taste .frac { color: var(--accent); }
+
+.skills {
+  list-style: none; margin: 0.8rem 0 1.5rem; padding: 0;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem;
+}
+.skills li {
+  font-size: 0.98rem; font-weight: 600; padding: 0.2rem 0.7rem; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9); border: 2px solid var(--card-border);
+}
+
+/* The link itself is never transformed: a transform would make it the containing block of its
+   ::after, shrinking the "whole card is the link" area to the button exactly when the pointer arrives. */
+.play { margin-top: auto; /* keeps all three buttons on one line */ text-decoration: none; }
+/* Covers the whole card including its 4px border, plus a strip below it, so the hover lift never
+   pulls the card out from under the pointer (no flicker, and a tap on the bottom edge still plays). */
+.play::after { content: ""; position: absolute; inset: -4px -4px -14px -4px; border-radius: var(--card-radius); z-index: 1; }
+.play:focus-visible { outline: none; } /* the card shows the focus ring */
+.play-btn {
+  display: inline-block; min-width: 11rem; padding: 0.55rem 1.6rem 0.6rem;
+  font-size: 1.8rem; font-weight: 700; letter-spacing: 0.5px;
+  border-radius: 999px; color: var(--play-ink, #fff); background: var(--play-bg);
+  border: 4px solid var(--play-border, var(--ink));
+  box-shadow: 0 6px 0 var(--play-shadow, var(--ink));
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.card:hover .play-btn { transform: scale(1.06); }
+.card:active .play-btn { transform: translateY(4px); box-shadow: 0 2px 0 var(--play-shadow, var(--ink)); }
+
+/* --- Bunny Hop: sky blue and pink, like the game --- */
+.card-bunny {
+  --card-bg: linear-gradient(#dff1ff, #fef6ff);
+  --card-border: #f39bd8;
+  --card-shadow: #e9b3da;
+  --name: #2d2340;
+  --accent: #c9479f;
+  --play-bg: #c9479f; --play-border: #8f2c70; --play-shadow: #8f2c70;
+}
+.card-bunny .prop-line { left: calc(50% - 140px); bottom: 0; width: 280px; }
+/* standing on the 4: x = 130 of the 300-unit line, drawn 280px wide -> 18.7px left of the middle */
+.card-bunny .mascot-bunny { position: absolute; width: 88px; left: calc(50% - 18.7px - 44px); bottom: 23px; }
+
+/* --- Abacus Adventure: warm cream and orange, like the game --- */
+.card-abacus {
+  --card-bg: linear-gradient(#d0ebff 0%, #fffdf5 48%, #ffe8cc 100%);
+  --card-border: #f08c00;
+  --card-shadow: #e8a94c;
+  --name: #2b2118;
+  --accent: #d9480f;
+  --play-bg: #e8590c; --play-border: #a33b06; --play-shadow: #a33b06;
+}
+.card-abacus .prop-abacus { width: 132px; left: calc(50% - 150px); bottom: 6px; transform: rotate(-5deg); }
+.card-abacus .mascot-bears { width: 150px; margin: 0 -96px 2px 0; }
+.card-abacus .mascot-bears .ma-char { width: 94px; }
+.card-abacus .mascot-bears .ma-char + .ma-char { margin-left: -22px; }
+
+/* --- Fraction Island: sea, sand, thick ink outlines, like the game --- */
+.card-fraction {
+  --card-bg: linear-gradient(#c9eeff 0%, #a6e1ff 45%, #6fd3ff 100%);
+  --card-border: var(--ink);
+  --card-shadow: var(--ink);
+  --name: var(--ink);
+  --accent: #e63946;
+  --play-bg: var(--mint); --play-ink: var(--ink); --play-border: var(--ink); --play-shadow: var(--ink);
+}
+.card-fraction .name .accent { color: var(--coral); }
+.card-fraction .taste { border-color: var(--ink); }
+.card-fraction .skills li { border-color: var(--ink); }
+.card-fraction .art::before {
+  content: ""; position: absolute; left: 50%; bottom: -6px; width: 250px; height: 40px; transform: translateX(-50%);
+  background: #ffe0a3; border: 4px solid var(--ink); border-radius: 50%;
+}
+.card-fraction .prop-pizza { width: 104px; left: calc(50% + 8px); bottom: 8px; transform: rotate(12deg); }
+.card-fraction .mascot-pi { width: 100px; margin: 0 118px 4px 0; }
+
+/* ---------- the cast moves by itself (shared/cast.css) and cheers on hover (home.js) ---------- */
+.card-bunny:hover .mascot-bunny, .card-bunny:focus-within .mascot-bunny { animation: hop 0.7s ease-in-out infinite; }
+
+/* ---------- cheer ---------- */
+.cheer {
+  margin: 2.4rem auto 0; max-width: 760px; padding: 0.8rem 1.2rem; border-radius: 22px;
+  background: var(--paper); border: 4px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
+  font-size: clamp(1.1rem, 2.4vw, 1.4rem); font-weight: 600; text-align: center;
+  display: flex; align-items: center; justify-content: center; gap: 0.7rem; flex-wrap: wrap;
+}
+.cheer-icon { font-size: 1.8rem; display: inline-block; animation: flex-arm 2.4s ease-in-out infinite; }
+
+/* ---------- grown-ups ---------- */
+.grownups {
+  margin: 2.2rem auto 0; max-width: 960px; border-radius: 18px;
+  background: rgba(255, 255, 255, 0.85); border: 2px solid #d9dbe6;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--ink);
+}
+.grownups summary {
+  cursor: pointer; padding: 0.75rem 1.1rem; font-weight: 700; font-size: 1.05rem; color: var(--ink-soft);
+}
+.grownups summary:hover { color: var(--ink); }
+.grownups-body { padding: 0 1.2rem 1.1rem; font-size: 0.98rem; line-height: 1.5; }
+.grownups-body p { margin: 0.3rem 0 0.8rem; }
+.table-wrap { overflow-x: auto; }
+.grownups table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+.grownups th, .grownups td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid #e4e5ee; }
+.grownups thead th { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--ink-soft); }
+.grownups tbody th { white-space: nowrap; }
+.notes { margin: 1rem 0 0.6rem; padding-left: 1.2rem; }
+.notes li { margin: 0.3rem 0; }
+.credits { font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 0 !important; }
+code { background: #f0f1f7; border-radius: 5px; padding: 0 0.3em; font-size: 0.92em; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 980px) {
+  .games { grid-template-columns: 1fr; max-width: 620px; margin: 0 auto; }
+  .pitch { min-height: 0; }
+  .sun { width: 80px; height: 80px; right: 4%; }
+}
+@media (max-width: 480px) {
+  .hero { padding-top: 1.4rem; }
+  .title .word > span { -webkit-text-stroke-width: 2px; text-shadow: 3px 3px 0 var(--ink); }
+  main { padding: 1rem 0.8rem 2rem; }
+  .card { padding: 0.8rem 0.9rem 1.2rem; }
+  .play-btn { font-size: 1.6rem; }
+  .float { font-size: 2.3rem; }
+  .sun { width: 64px; height: 64px; top: -18px; right: -14px; box-shadow: 0 0 0 10px rgba(255, 209, 102, 0.35); }
+  .title { font-size: clamp(2rem, 10vw, 2.6rem); }
+}
+
+/* ---------- animations ---------- */
+@keyframes letter-wave { 0%, 70%, 100% { transform: translateY(0); } 35% { transform: translateY(-8px) rotate(-3deg); } }
+@keyframes hop        { 0%, 100% { transform: translateY(0) scaleY(1); } 15% { transform: translateY(2px) scaleY(0.92); }
+                        50% { transform: translateY(-26px) scaleY(1.04); } 85% { transform: translateY(0) scaleY(0.96); } }
+@keyframes q-wiggle   { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-10deg); } 90% { transform: rotate(10deg); } 95% { transform: rotate(-6deg); } }
+@keyframes pulse      { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@keyframes bob        { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-16px) rotate(6deg); } }
+@keyframes drift      { from { translate: -30vw 0; } to { translate: 110vw 0; } }
+@keyframes sun-glow   { 0%, 100% { box-shadow: 0 0 0 18px rgba(255, 209, 102, 0.35), 0 0 0 38px rgba(255, 209, 102, 0.18); }
+                        50% { box-shadow: 0 0 0 24px rgba(255, 209, 102, 0.3), 0 0 0 48px rgba(255, 209, 102, 0.12); } }
+@keyframes flex-arm   { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg) scale(1.1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .card:hover, .card:focus-within { transform: none; }
+}

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abacus Adventure</title>
+<!-- the Math Adventures house style and cast, shared by every game -->
+<link rel="stylesheet" href="../../shared/fonts.css">
+<link rel="stylesheet" href="../../shared/house.css">
+<link rel="stylesheet" href="../../shared/cast.css">
+<!-- Abacus Adventure's own look -->
+<link rel="stylesheet" href="css/abacus-adventure.css">
+</head>
+<body>
+<header class="topbar">
+  <h1 class="brand"><span class="brand-icon" aria-hidden="true">🧮</span><span>Abacus <span class="brand-accent">Adventure</span></span></h1>
+  <!-- the stars, the 🎁 prizes (bead styles) and the 🗣️ 🎵 🔔 toggles are added by src/app.js (shared/ui.js) -->
+  <div class="topbar-right" id="topbar-right">
+    <button id="games-btn" class="top-toggle" type="button" title="Mini-games" aria-label="Mini-games">🎲</button>
+    <button id="map-btn" class="top-toggle" type="button" title="Show the island map" aria-label="Show the island map">🗺️</button>
+  </div>
+</header>
+
+<main>
+  <section id="play" class="play" aria-label="Solve the problem">
+    <!-- adv-only: the adventure's sum; mini-only: a mini-game (see src/app.js, "mini-games") -->
+    <div class="level-bar adv-only">
+      <button id="level-name" class="level-name" type="button" title="Show the island map"></button>
+      <span id="level-dots" class="level-dots" role="img"></span>
+    </div>
+    <div id="story" class="story host adv-only">
+      <span id="story-hero" class="story-hero" aria-hidden="true" title="Tap me to hear it again"></span>
+      <div class="bubble story-bubble">
+        <p class="story-text"><span id="story-text"></span> <b id="story-question"></b></p>
+        <button id="story-say" class="bubble-replay" type="button" title="Say it again" aria-label="Say it again">🔊</button>
+      </div>
+    </div>
+    <p id="problem" class="problem adv-only"></p>
+    <p id="hint" class="hint adv-only"></p>
+    <div class="mini-bar mini-only">
+      <span id="mini-title" class="mini-title"></span>
+      <span id="mini-dots" class="level-dots" role="img"></span>
+      <button id="mini-exit" class="btn btn-small" type="button">⬅️ Back to the adventure</button>
+    </div>
+    <p id="mini-prompt" class="mini-prompt mini-only"></p>
+    <p class="rotate-tip">📱↻ Turn your phone sideways for bigger beads!</p>
+
+    <!-- The abacus is drawn by src/app.js: drag the beads with the mouse or a finger. -->
+    <div class="abacus-wrap">
+      <svg id="abacus" class="abacus" role="group" aria-label="Abacus"></svg>
+    </div>
+
+    <p id="mini-readout" class="mini-readout mini-only" aria-live="polite"></p>
+    <div id="mini-choices" class="choices mini-only"></div>
+
+    <div id="tray" class="tray adv-only" hidden aria-live="polite">
+      <span id="tray-text" class="tray-text"></span>
+      <span id="tray-beads" class="tray-beads" aria-hidden="true"></span>
+    </div>
+    <p id="reading" class="reading adv-only" aria-live="polite"></p>
+    <p class="peek-row adv-only"><button id="peek" class="btn btn-small" type="button" hidden>💡 Help me</button></p>
+
+    <div id="trade" class="trade" hidden>
+      <span id="trade-text" class="trade-text"></span>
+      <button id="trade-btn" class="btn btn-trade" type="button"></button>
+    </div>
+
+    <div class="actions adv-only">
+      <button id="reset" class="btn" type="button">↩️ Start again</button>
+      <button id="confirm" class="btn btn-go" type="button">✔️ I wrote it!</button>
+      <button id="check" class="btn btn-go" type="button">✅ Check</button>
+    </div>
+    <p id="msg" class="msg adv-only" aria-live="polite"></p>
+    <p class="skip-row adv-only"><button id="skip" class="link-btn" type="button">🔀 Skip this one</button></p>
+
+    <p id="mini-msg" class="msg mini-only" aria-live="polite"></p>
+    <div class="actions mini-only">
+      <button id="mini-clear" class="btn" type="button">↩️ Clear</button>
+      <button id="mini-next" class="btn btn-go" type="button">Next ▶</button>
+    </div>
+  </section>
+
+  <section class="pick" aria-labelledby="pick-title">
+    <div class="map-head">
+      <h2 id="pick-title">🗺️ Abacus Island</h2>
+      <button id="to-play" class="btn btn-small" type="button">⬆️ Back to the sum</button>
+      <p class="bag" title="Treasure bag">🎒 <span id="bag"></span></p>
+    </div>
+    <p class="map-intro">Bear and Bunny found an old map. Every sum you solve takes them further across the island to the treasure!</p>
+    <svg id="map" class="map" role="img" aria-label="Adventure map"></svg>
+  </section>
+
+  <details class="grownups">
+    <summary>For grown-ups</summary>
+    <p id="gu-info"></p>
+    <p class="gu-how">The game picks the sums by itself. After 3 sums in a row solved right first time,
+      the sums get one step harder. After 2 hard ones in a row (2 or more mistakes, or skipped),
+      they get one step easier. There are 10 steps, from counting to 10 up to borrowing across a zero
+      in the hundreds.</p>
+    <p class="gu-how">Stars work as in all the Math Adventures games: ⭐⭐ for a sum right first time without 💡 help,
+      ⭐ after a mistake or with help, none for a skipped sum; mini-games give ⭐ for each right answer. Stars win new
+      bead styles (🎁). The 🗣️ read-aloud, 🎵 music and 🔔 sound settings are shared by all the games.</p>
+    <button id="restart" class="btn" type="button">Choose a starting level again</button>
+  </details>
+</main>
+
+<div id="start-screen" class="overlay" hidden>
+  <div class="dialog start-dialog" role="dialog" aria-modal="true" aria-labelledby="start-title">
+    <p id="start-title" class="dialog-title">🏝️ Welcome to Abacus Island!</p>
+    <div class="start-mascots duo" data-duo="cheer" aria-hidden="true"></div>
+    <p class="start-intro">Bear and Bunny found an old treasure map. Help them count their way to the treasure!</p>
+    <p class="start-ask">Where do you want to start?</p>
+    <div class="start-choices">
+      <button class="start-choice" type="button" data-start="basic">
+        <span class="start-icon">🌱</span><b>Basic</b><small>Numbers up to 20</small><small class="eg"><span>3 + 4</span> <span>8 + 5</span></small>
+      </button>
+      <button class="start-choice" type="button" data-start="intermediate">
+        <span class="start-icon">🌿</span><b>Intermediate</b><small>Numbers up to 100</small><small class="eg"><span>34 + 5</span> <span>46 + 27</span></small>
+      </button>
+      <button class="start-choice" type="button" data-start="advanced">
+        <span class="start-icon">🌳</span><b>Advanced</b><small>Numbers up to 1000</small><small class="eg"><span>450 + 30</span> <span>358 + 267</span></small>
+      </button>
+    </div>
+    <p class="start-note">Don't worry: the sums get easier or harder by themselves as you play.</p>
+    <button id="start-cancel" class="btn" type="button" hidden>Keep playing where I was</button>
+  </div>
+</div>
+
+<div id="games-screen" class="overlay" hidden>
+  <div class="dialog games-dialog" role="dialog" aria-modal="true" aria-labelledby="games-title">
+    <p id="games-title" class="dialog-title">🎲 Mini-games</p>
+    <div id="games-list" class="games-list"></div>
+    <button id="games-close" class="btn" type="button">Back to the adventure</button>
+  </div>
+</div>
+
+<div id="celebrate" class="overlay" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="celebrate-title">
+    <p id="celebrate-title" class="dialog-title">🎉 Yes! Well done!</p>
+    <p id="celebrate-sum" class="dialog-sum"></p>
+    <p id="celebrate-story" class="dialog-story"></p>
+    <!-- Bear and Bunny cheer (shared/cast.js) -->
+    <div id="party" class="party duo" data-duo="cheer" aria-hidden="true"></div>
+    <p id="celebrate-stars" class="dialog-stars"></p>
+    <ul id="celebrate-unlock" class="dialog-unlock" hidden></ul>
+    <div id="celebrate-journey" class="journey" hidden aria-hidden="true">
+      <span id="journey-from" class="journey-place"></span>
+      <span class="journey-path"><span class="journey-heroes duo" data-duo="happy"></span></span>
+      <span id="journey-to" class="journey-place"></span>
+    </div>
+    <div class="dialog-actions">
+      <button id="stay" class="btn" type="button">Stay here</button>
+      <button id="next" class="btn btn-go" type="button">Next problem ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- Classic scripts (not type="module") so the page also works when opened
+     straight from disk (file://). Order matters: app.js uses the globals
+     AbacusLib (abacus.js), AbacusBeads (beads.js), AbacusLevels (levels.js),
+     AbacusAdventure (adventure.js), AbacusArt (bead-art.js) and AbacusGames (minigames.js). -->
+<!-- shared by every game (../../shared): settings, sound, voice, rewards, effects, cast, UI -->
+<script src="../../shared/settings.js"></script>
+<script src="../../shared/audio.js"></script>
+<script src="../../shared/speech.js"></script>
+<script src="../../shared/rewards.js"></script>
+<script src="../../shared/effects.js"></script>
+<script src="../../shared/cast.js"></script>
+<script src="../../shared/ui.js"></script>
+<!-- Abacus Adventure -->
+<script src="src/abacus.js"></script>
+<script src="src/beads.js"></script>
+<script src="src/levels.js"></script>
+<script src="src/adventure.js"></script>
+<script src="src/bead-art.js"></script>
+<script src="src/minigames.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Math Adventures: three playful math games for children aged about 6 to 8. Hop along a number line, slide abacus beads, and explore fractions.">
+<title>Math Adventures · Pick a game!</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
+<!-- the Math Adventures house style and cast, shared by every game -->
+<link rel="stylesheet" href="shared/fonts.css">
+<link rel="stylesheet" href="shared/house.css">
+<link rel="stylesheet" href="shared/cast.css">
+<link rel="stylesheet" href="home/home.css">
+</head>
+<body>
+
+<!-- Landing page of the Math Adventures collection. Each game lives in games/<name>/ and opens in
+     a tab of its own; what they share (style, cast, sound, voice, rewards) is in shared/.
+     Plain HTML + classic scripts, so double-clicking this file works (no server, no network). -->
+
+<div class="sky" aria-hidden="true">
+  <div class="sun"></div>
+  <div class="cloud cloud-1"></div>
+  <div class="cloud cloud-2"></div>
+  <div class="cloud cloud-3"></div>
+  <span class="float f1">+</span>
+  <span class="float f2">3</span>
+  <span class="float f3">½</span>
+  <span class="float f4">7</span>
+  <span class="float f5">−</span>
+  <span class="float f6">10</span>
+  <span class="float f7">=</span>
+  <span class="float f8">5</span>
+</div>
+
+<header class="hero">
+  <h1 class="title" aria-label="Math Adventures">
+    <span class="word" aria-hidden="true"><span>M</span><span>a</span><span>t</span><span>h</span></span>
+    <span class="word" aria-hidden="true"><span>A</span><span>d</span><span>v</span><span>e</span><span>n</span><span>t</span><span>u</span><span>r</span><span>e</span><span>s</span></span>
+  </h1>
+  <p class="tagline">
+    Pick a game and let's play with numbers!
+    <button class="say say-hero" type="button" hidden
+            data-say="Hello! Welcome to Math Adventures! Pick a game, and let's play with numbers!"
+            aria-label="Read aloud" title="Read aloud">🔊</button>
+  </p>
+</header>
+
+<main>
+  <ul class="games">
+
+    <!-- 1 · Bunny Hop: adding and taking away on a number line -->
+    <li class="card card-bunny">
+      <button class="say" type="button" hidden
+              data-say="Bunny Hop! Hop with Bunny along the number line, to add and take away."
+              aria-label="Read aloud: Bunny Hop" title="Read aloud">🔊</button>
+      <div class="art" aria-hidden="true">
+        <svg class="prop prop-line" viewBox="0 0 300 70">
+          <path d="M130 38 Q150 8 170 38 M170 38 Q190 8 210 38 M210 38 Q230 8 250 38" fill="none" stroke="#ff8a1f" stroke-width="4" stroke-linecap="round"/>
+          <line x1="12" y1="42" x2="290" y2="42" stroke="#2d2340" stroke-width="4" stroke-linecap="round"/>
+          <g stroke="#2d2340" stroke-width="3">
+            <line x1="50" y1="34" x2="50" y2="50"/><line x1="90" y1="34" x2="90" y2="50"/><line x1="130" y1="34" x2="130" y2="50"/>
+            <line x1="170" y1="34" x2="170" y2="50"/><line x1="210" y1="34" x2="210" y2="50"/><line x1="250" y1="34" x2="250" y2="50"/>
+          </g>
+          <g font-size="17" font-weight="700" fill="#2d2340" text-anchor="middle" font-family="Fredoka, sans-serif">
+            <text x="50" y="68">2</text><text x="90" y="68">3</text><text x="130" y="68" fill="#b78300">4</text>
+            <text x="170" y="68">5</text><text x="210" y="68">6</text><text x="250" y="68" fill="#2fb344">7</text>
+          </g>
+        </svg>
+        <span class="mascot mascot-bunny" data-cast="bunny"></span>
+      </div>
+      <h2 class="name">Bunny <span class="accent">Hop</span></h2>
+      <p class="pitch">Hop with Bunny along the number line!</p>
+      <p class="taste" aria-hidden="true">4 + 3 = <span class="q">?</span></p>
+      <ul class="skills" aria-label="You learn">
+        <li>➕ Adding</li><li>➖ Taking away</li>
+      </ul>
+      <a class="play" href="games/bunny-hop/index.html" target="game-bunny-hop"><span class="play-btn">▶ Play<span class="sr-only"> Bunny Hop</span></span></a>
+    </li>
+
+    <!-- 2 · Abacus Adventure: place value, carrying and borrowing on an abacus -->
+    <li class="card card-abacus">
+      <button class="say" type="button" hidden
+              data-say="Abacus Adventure! Slide the beads on the abacus, and help Bear and Bunny find the treasure."
+              aria-label="Read aloud: Abacus Adventure" title="Read aloud">🔊</button>
+      <div class="art" aria-hidden="true">
+        <svg class="prop prop-abacus" viewBox="0 0 150 120">
+          <rect x="6" y="6" width="138" height="96" rx="12" fill="#c17a3a" stroke="#7a4a1f" stroke-width="4"/>
+          <rect x="18" y="18" width="114" height="72" rx="6" fill="#fff4e0"/>
+          <line x1="18" y1="40" x2="132" y2="40" stroke="#8a8a8a" stroke-width="4"/>
+          <line x1="18" y1="70" x2="132" y2="70" stroke="#8a8a8a" stroke-width="4"/>
+          <g fill="#1971c2" stroke="#0b4a85" stroke-width="2">
+            <circle cx="30" cy="40" r="10"/><circle cx="50" cy="40" r="10"/><circle cx="70" cy="40" r="10" fill="#4dabf7"/>
+          </g>
+          <g fill="#e03131" stroke="#9b1c1c" stroke-width="2">
+            <circle cx="30" cy="70" r="10"/><circle cx="50" cy="70" r="10"/><circle cx="70" cy="70" r="10"/>
+            <circle cx="90" cy="70" r="10" fill="#ff8787"/><circle cx="120" cy="70" r="10" fill="#ff8787"/>
+          </g>
+          <path d="M40 102 L30 118 M110 102 L120 118" stroke="#7a4a1f" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <span class="mascot mascot-bears duo" data-cast="bear bunny"></span>
+      </div>
+      <h2 class="name">Abacus <span class="accent">Adventure</span></h2>
+      <p class="pitch">Slide the beads and find the treasure with Bear and Bunny!</p>
+      <p class="taste" aria-hidden="true">8 + 5 = <span class="q">?</span></p>
+      <ul class="skills" aria-label="You learn">
+        <li>🔟 Tens and ones</li><li>➕ Adding</li><li>➖ Taking away</li>
+      </ul>
+      <a class="play" href="games/abacus-adventure/index.html" target="game-abacus-adventure"><span class="play-btn">▶ Play<span class="sr-only"> Abacus Adventure</span></span></a>
+    </li>
+
+    <!-- 3 · Fraction Island: what fractions are, equal fractions, comparing, adding -->
+    <li class="card card-fraction">
+      <button class="say" type="button" hidden
+              data-say="Fraction Island! Slice pizzas, race boats and brew potions, with Captain Pi the parrot."
+              aria-label="Read aloud: Fraction Island" title="Read aloud">🔊</button>
+      <div class="art" aria-hidden="true">
+        <svg class="prop prop-pizza" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" fill="#f4a261" stroke="#2b2d42" stroke-width="4"/>
+          <circle cx="60" cy="60" r="42" fill="#ffd166"/>
+          <path d="M60 60 L60 18 A42 42 0 0 1 102 60 Z" fill="#ef476f" opacity="0.85"/>
+          <path d="M60 60 L102 60 A42 42 0 0 1 60 102 Z" fill="#ef476f" opacity="0.85"/>
+          <g stroke="#2b2d42" stroke-width="3.5" stroke-linecap="round">
+            <line x1="60" y1="8" x2="60" y2="112"/><line x1="8" y1="60" x2="112" y2="60"/>
+          </g>
+          <g fill="#c1121f"><circle cx="78" cy="38" r="5"/><circle cx="84" cy="80" r="5"/><circle cx="38" cy="42" r="4"/><circle cx="40" cy="82" r="4"/></g>
+        </svg>
+        <span class="mascot mascot-pi" data-cast="pi"></span>
+      </div>
+      <h2 class="name">Fraction <span class="accent">Island</span></h2>
+      <p class="pitch">Slice pizzas, race boats and brew potions with Captain&nbsp;Pi!</p>
+      <p class="taste" aria-hidden="true"><span class="frac"><span>1</span><span>2</span></span> of the pizza</p>
+      <ul class="skills" aria-label="You learn">
+        <li>🍕 Fractions</li><li>⚖️ Bigger or smaller</li>
+      </ul>
+      <a class="play" href="games/fraction-island/index.html" target="game-fraction-island"><span class="play-btn">▶ Play<span class="sr-only"> Fraction Island</span></span></a>
+    </li>
+
+  </ul>
+
+  <p class="cheer">
+    <span class="cheer-icon" aria-hidden="true">💪</span>
+    Every try makes your brain stronger. Mistakes help you learn!
+    <button class="say" type="button" hidden
+            data-say="Every try makes your brain stronger. Mistakes help you learn!"
+            aria-label="Read aloud" title="Read aloud">🔊</button>
+  </p>
+
+  <details class="grownups">
+    <summary>For grown-ups</summary>
+    <div class="grownups-body">
+      <p>Three short, adaptive math games for children of about 6 to 8. Each one finds the right level by
+        itself: the puzzles get easier or harder as your child plays.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Game</th><th scope="col">Math</th><th scope="col">Range</th><th scope="col">Grown-up settings</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">🥕 Bunny Hop</th>
+              <td>Adding and taking away on a number line, counting on in ones, fives, tens and hundreds, missing numbers</td>
+              <td>From 4 + 3 up to 386 + 47</td>
+              <td>🏁 (top right) picks a new start; add <code>?debug</code> to the address to see the skill levels</td>
+            </tr>
+            <tr>
+              <th scope="row">🧮 Abacus Adventure</th>
+              <td>Place value (ones, tens, hundreds), carrying and borrowing, making 10, reading numbers</td>
+              <td>From numbers up to 20 to numbers up to 1000</td>
+              <td>“For grown-ups” panel at the bottom of the page</td>
+            </tr>
+            <tr>
+              <th scope="row">🏝️ Fraction Island</th>
+              <td>What a fraction is, equal fractions, comparing fractions, adding fractions with the same bottom number</td>
+              <td>From halves and quarters up to twelfths</td>
+              <td>⚙️ (top right): voice, what each place teaches, reset progress</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul class="notes">
+        <li><b>Sound on, please.</b> All three games read everything aloud, so children who are still learning to
+          read can play on their own. Bunny, Bear and Captain Pi are the guides.</li>
+        <li><b>One set of sound settings.</b> 🗣️ read aloud, 🎵 music and 🔔 sound effects are in every game's top bar
+          and are shared: switch the music off in one game and it is off in all of them. To choose the reading
+          voice, use ⚙️ in Fraction Island.</li>
+        <li><b>Stars work the same everywhere:</b> ⭐⭐ for a puzzle right first time, ⭐ after a mistake or with help.
+          Each game keeps its own stars and its own prizes (🎁): things for Bunny to wear, new beads for the abacus,
+          things for Captain Pi to wear.</li>
+        <li><b>Progress is saved in this browser</b> on this device, separately for each game. There are no accounts,
+          no ads, and nothing is sent over the internet.</li>
+        <li><b>Works offline.</b> Open this page by double-clicking <code>index.html</code>, or put the whole folder on
+          any static web host.</li>
+        <li><b>Each game opens in its own tab.</b> Come back to this tab to pick another game; tapping a game
+          again brings its tab back.</li>
+      </ul>
+      <p class="credits">Font: Fredoka (SIL Open Font License, see <code>OFL.txt</code>). Code: MIT licence.</p>
+    </div>
+  </details>
+</main>
+
+<script src="shared/settings.js"></script>
+<script src="shared/speech.js"></script>
+<script src="shared/cast.js"></script>
+<script src="home/home.js"></script>
+</body>
+</html>

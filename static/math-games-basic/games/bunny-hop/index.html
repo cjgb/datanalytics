@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bunny Hop · Number Line Game</title>
+<link rel="icon" href="data:,">
+<!-- the Math Adventures house style and cast, shared by every game -->
+<link rel="stylesheet" href="../../shared/fonts.css">
+<link rel="stylesheet" href="../../shared/house.css">
+<link rel="stylesheet" href="../../shared/cast.css">
+<!-- Bunny Hop's own look -->
+<link rel="stylesheet" href="css/bunny-hop.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h1 class="brand"><span class="brand-icon" aria-hidden="true">🥕</span><span>Bunny <span class="hop">Hop</span></span></h1>
+  <!-- stars, 🎁 prizes and the 🗣️ 🎵 🔔 toggles are added by src/app.js (shared/ui.js) -->
+  <div class="topbar-right" id="topbarRight">
+    <button id="restart" class="top-toggle" type="button" aria-label="Choose where to start" title="Choose where to start">🏁</button>
+  </div>
+</header>
+<main>
+  <noscript><p class="too-old">This game needs JavaScript. Please turn it on, or try another browser.</p></noscript>
+  <p id="tooOld" class="too-old" hidden>Sorry, this browser is too old for the game. Please open it in an up-to-date
+    Chrome, Edge, Firefox or Safari.</p>
+
+  <section id="start" aria-label="Choose where to start" hidden>
+    <div class="hello">
+      <span class="avatar" data-cast="bunny" data-mood="cheer"></span>
+      <h2>Where shall we start?</h2>
+    </div>
+    <div id="starts"></div>
+    <button id="resume" class="btn btn-secondary" type="button" hidden>Keep playing where I was ▶</button>
+    <p class="note">Don't worry about picking: the puzzles get easier or harder on their own as you play.</p>
+  </section>
+
+  <section id="play" aria-label="Play" hidden>
+    <div id="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="How far you've grown">
+      <div class="marks"></div>
+      <div class="track"><div class="fill"></div></div>
+    </div>
+    <div id="equation" aria-live="polite"></div>
+    <div class="bubble-row host">
+      <span class="avatar" data-cast="bunny" title="Tap me to hear it again"></span>
+      <div id="bubble" class="bubble" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="scene-wrap">
+    <!-- Bear pops up to cheer when a puzzle is solved -->
+    <div id="party" class="party" hidden aria-hidden="true"></div>
+    <svg id="scene" viewBox="0 0 1000 290" role="img" aria-label="Number line from 0 to 20">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#bfeaff"/><stop offset="1" stop-color="#f2fbff"/>
+        </linearGradient>
+      </defs>
+      <rect width="1000" height="290" rx="18" fill="url(#skyGrad)"/>
+      <g id="decor"></g>
+      <g id="ghosts"></g>
+      <g id="trail"></g>
+      <g id="axis"></g>
+      <g id="flag"></g>
+      <!-- the bunny (shared/cast.js) is put in here by src/lineView.js, feet on the line -->
+      <g id="bunny"><g class="size"></g></g>
+      <g id="hopNumbers"></g>
+    </svg>
+    </div>
+
+    <div id="choices" hidden>
+      <div id="choiceButtons"></div>
+    </div>
+    <div class="controls main-controls">
+      <div class="hops" id="hopsLeft"></div>
+      <div class="answer">
+        <button class="btn btn-primary btn-big big" id="check" type="button">✔ I'm there!</button>
+        <button class="btn btn-primary btn-big btn-next big" id="next" type="button" hidden>Next ▶</button>
+      </div>
+      <div class="hops" id="hopsRight"></div>
+    </div>
+    <div class="controls">
+      <button id="hintBtn" class="btn btn-small btn-plain" type="button">💡 Help me (costs 1 ⭐)</button>
+    </div>
+    <p class="keys" id="keys"></p>
+    <pre id="debug" hidden></pre>
+  </section>
+
+</main>
+
+<!-- Plain scripts (not type="module", which browsers block on file:// pages). Order matters. -->
+<!-- shared by every game (../../shared): settings, sound, voice, rewards, effects, cast, UI -->
+<script src="../../shared/settings.js"></script>
+<script src="../../shared/audio.js"></script>
+<script src="../../shared/speech.js"></script>
+<script src="../../shared/rewards.js"></script>
+<script src="../../shared/effects.js"></script>
+<script src="../../shared/cast.js"></script>
+<script src="../../shared/ui.js"></script>
+<!-- Bunny Hop -->
+<script src="src/numberLine.js"></script>
+<script src="src/puzzles.js"></script>
+<script src="src/adaptive.js"></script>
+<script src="src/progress.js"></script>
+<script src="src/rewards.js"></script>
+<script src="src/lineView.js"></script>
+<script src="src/app.js"></script>
+<!-- Written in old-style JavaScript on purpose, so it still runs where the game can't. -->
+<script>
+  window.addEventListener("load", function () {
+    if (!window.__bunnyHopStarted) document.getElementById("tooOld").hidden = false;
+  });
+</script>
+</body>
+</html>

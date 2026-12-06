@@ -1,0 +1,47 @@
+/* ---------- Captain Pi (drawn and animated by ../../shared/cast.js and cast.css) ---------- */
+.pi { width: 112px; cursor: pointer; }
+
+/* ---------- host: Pi + speech bubble (the bubble itself is in the house style) ---------- */
+.bubble { min-height: 84px; padding: 14px 64px 14px 22px; }
+.bubble-text { font-size: 26px; line-height: 1.35; font-weight: 600; }
+.bubble-text .frac { font-size: 0.95em; margin: 0 6px; }
+.bubble-text b { color: var(--coral); }
+.bubble-tip {
+  font-size: 19px;
+  color: var(--ink-soft);
+  background: var(--hint);
+  border-radius: 12px;
+  padding: 4px 12px;
+  align-self: flex-start;
+}
+.bubble-tip b { color: var(--ink); }
+
+/* ---------- Captain Pinch (crab) ---------- */
+.crab { width: 150px; }
+.crab-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.crab-svg g, .crab-svg path { transform-box: fill-box; }
+.crab-dizzy, .crab-mouth-laugh { display: none; }
+.crab-claw-left { transform-origin: right bottom; animation: claw 1.2s ease-in-out infinite alternate; }
+.crab-claw-right { transform-origin: left bottom; animation: claw 1.2s ease-in-out infinite alternate-reverse; }
+@keyframes claw { to { transform: rotate(-10deg); } }
+.crab.mood-idle .crab-svg { animation: crab-sway 2.2s ease-in-out infinite; }
+@keyframes crab-sway { 50% { transform: translateX(6px) rotate(2deg); } }
+.crab.mood-laugh .crab-mouth { display: none; }
+.crab.mood-laugh .crab-mouth-laugh { display: inline; }
+.crab.mood-laugh .crab-svg { animation: crab-laugh 0.25s ease-in-out infinite alternate; }
+@keyframes crab-laugh { to { transform: translateY(-6px) rotate(-3deg); } }
+.crab.mood-hit .crab-svg { animation: crab-hit 0.5s ease-out; filter: brightness(1.4); }
+.crab.mood-hit .crab-pupils { display: none; }
+.crab.mood-hit .crab-dizzy { display: inline; }
+@keyframes crab-hit {
+  30% { transform: scale(1.15, 0.85) rotate(8deg); }
+  60% { transform: scale(0.95, 1.05) rotate(-4deg); }
+}
+.crab.mood-defeated .crab-pupils { display: none; }
+.crab.mood-defeated .crab-dizzy { display: inline; }
+.crab.mood-defeated .crab-svg { transform: rotate(-18deg) translateY(16px); transition: transform 0.8s; }
+
+/* compact host (map): smaller Pi and text */
+.host-compact .pi { width: 76px; }
+.host-compact .bubble { min-height: 0; padding: 10px 60px 10px 18px; }
+.host-compact .bubble-text { font-size: 22px; }
