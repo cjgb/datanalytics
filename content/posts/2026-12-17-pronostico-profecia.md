@@ -8,6 +8,7 @@ description: "Estos cinco términos se refieren a una misma idea, pero existen d
 tags:
 - estadística
 - predicción
+- popper
 title: "Predicciones, pronósticos, previsiones, proyecciones y... profecías"
 url: /2026/12/17/prediccion-pronostico-proyeccion-profecia/
 ---
