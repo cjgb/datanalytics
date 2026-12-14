@@ -27,5 +27,5 @@ La proyección se sitúa en un terreno intermedio. En las «Preguntas frecuentes
 En concreto, las proyecciones suelen ser predicciones que se construyen extrapolando hacia el futuro tendencias actuales. Su hipótesis subyacente es la de que _nothing ever happens_[^3]. En la medida en que esta sea una «buena hipótesis», una proyección estará más próxima al pronóstico que a la profecía.
 
 [^1]: [Palabra cuyo significado está incluido en el de otras](https://dle.rae.es/hiper%C3%B3nimo).
-[^2]: Aquí utilizo nomenclatura de David Deutsch. Viene a significar «fundamentos científicos sólidos».
+[^2]: Aquí utilizo nomenclatura de David Deutsch. Viene a significar «fundamentos científicos sólidos». Quien, a su vez, la toma de Popper; en concreto, de su ensayo (_Prediction and Prophecy in the Social Sciences_).
 [^3]: Es un latinajo moderno. El latinajo antiguo correspondiente habría sido _nihil umquam fit_.
