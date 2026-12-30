@@ -4,7 +4,7 @@ categories:
 - anuncio
 date: 2016-01-07 08:13:16+00:00
 noindex: true
-lastmod: '2026-11-23'
+lastmod: '2026-12-30'
 related:
 - 2015-04-30-apidays-mediterranea-vuelve-a-barcelona-la-semana-que-viene.md
 - 2013-05-24-apidays-mediterranea-la-semana-que-viene.md
@@ -16,7 +16,7 @@ tags:
 - anuncio
 - apis
 - ml
-title: Conferencia de APis predictivas en Valencia (14-15 de Marzo de 2016)
+title: Conferencia de APIs predictivas en Valencia (14-15 de Marzo de 2016)
 url: /2016/01/07/conferencia-de-apis-predictivas-en-valencia-14-15-de-marzo-de-2016/
 ---
 

@@ -3,8 +3,7 @@ author: Carlos J. Gil Bellosta
 categories:
 - consultoría
 date: 2015-06-05 08:13:46+00:00
-draft: false
-lastmod: '2026-09-04'
+lastmod: '2026-12-30'
 related:
 - 2010-11-10-dejese-asesorar-por-microsoft-para-reorientar-su-carrera.md
 - 2015-04-01-visualizar15-datos-para-el-bien-comun-convocatoria-de-proyectos.md
@@ -17,7 +16,7 @@ title: Herramientas (y consejos) para avanzar en tu carrera
 url: /2015/06/05/herramientas-y-consejos-para-avanzar-en-tu-carrera/
 ---
 
-Escribo hoy para invitar a leer [esto](http://www.johndcook.com/blog/2011/11/21/career-advice-regarding-tools/), una entrada en otra bitácora que recoge y resume ideas que ya han aparecido en la mía, como por ejemplo:
+Escribo hoy para invitar a leer [una entrada en otra bitácora que recoge y resume ideas que ya han aparecido en la mía](http://www.johndcook.com/blog/2011/11/21/career-advice-regarding-tools/), como por ejemplo:
 
 * Usa herramientas para las que no tengas que pedir permiso (típicamente, abiertas)
 * Considera el tiempo que pases trabajando en una empresa grande _aprendizaje subsidiado_

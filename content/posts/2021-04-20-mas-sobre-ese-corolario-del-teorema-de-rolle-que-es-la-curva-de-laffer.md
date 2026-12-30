@@ -1,10 +1,9 @@
 ---
 author: Carlos J. Gil Bellosta
 categories:
-- varios
+- economía
 date: 2021-04-20 09:13:00+00:00
-draft: false
-lastmod: '2026-10-12'
+lastmod: '2026-12-30'
 related:
 - 2018-04-03-causalidad-malo-lo-uno-pero-tampoco-bueno-lo-otro.md
 - 2011-02-25-1605.md
@@ -16,6 +15,7 @@ tags:
 - laffer
 - rolle
 - impuestos
+- matemáticas
 title: Más sobre ese corolario del teorema de Rolle que es la curva de Laffer
 url: /2021/04/20/mas-sobre-ese-corolario-del-teorema-de-rolle-que-es-la-curva-de-laffer/
 ---

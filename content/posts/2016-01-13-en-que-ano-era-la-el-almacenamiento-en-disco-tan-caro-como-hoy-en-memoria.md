@@ -19,13 +19,13 @@ title: ¿En qué año era la el almacenamiento en disco tan caro como hoy en mem
 url: /2016/01/13/en-que-ano-era-la-el-almacenamiento-en-disco-tan-caro-como-hoy-en-memoria/
 ---
 
-La respuesta a esa pregunta, y siempre de acuerdo con los [datos de John C. McCallum](http://www.jcmit.com/), la da
+La respuesta a esa pregunta, y siempre de acuerdo con los [datos de John C. McCallum](http://www.jcmit.com/):
 
 ![discos_vs_memoria](/img/2016/01/discos_vs_memoria.png#center)
 
-que hace corresponder a cada año del eje horizontal el correspondiente (en el vertical) aquel en el que el almacenamiento en disco venía a costar lo mismo (euros por MB) que el memoria en el primero.
+La gráfica hace corresponder a cada año del eje horizontal el correspondiente (en el vertical) en el que el almacenamiento en disco venía a costar lo mismo (euros por MB) que en memoria en el primero.
 
-Hoy vamos casi por 2000.
+Hoy vamos casi por 2000. Es decir, hoy un MB de RAM cuesta lo mismo que un MB de disco en 2000.
 
 Me llama la atención que el crecimiento se esté ralentizando.
 

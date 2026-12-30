@@ -4,8 +4,7 @@ categories:
 - estadística
 - r
 date: 2012-08-06 07:31:47+00:00
-draft: false
-lastmod: '2026-10-12'
+lastmod: '2026-12-30'
 related:
 - 2012-08-03-el-paquete-microdataes-para-microdatos-publicos.md
 - 2012-08-13-fallecimientos-y-microdatos.md
@@ -25,7 +24,7 @@ url: /2012/08/06/un-paseo-por-el-paquete-microdatoses-y-la-epa-de-nuevo/
 
 En esta entrada voy a ilustrar el uso del [paquete MicroDatosEs](https://datanalytics.com/2012/08/03/el-paquete-microdataes-para-microdatos-publicos/) que anuncié el otro día. Como indiqué entonces, de momento solo permite leer microdatos de la EPA con el formato que tiene desde el año 2005, la fecha del último cambio metodológico.
 
-Como todavía no están disponibles los del segundo trimestre del 2012, utilizaré los del primero. Para ello, hay que ir a las [páginas del INE](https://web.archive.org/web/20160304083243/http://www.ine.es/prodyser/micro_epa.htm) y seleccionar el fichero correspondiente al primer trimestre de 2012 (que los impacientes pueden descargar directamente de su [enlace directo](ftp://www.ine.es/temas/epa/datos_1t12.zip)).
+Como todavía no están disponibles los del segundo trimestre de 2012, utilizaré los del primero. Para ello, hay que ir a las [páginas del INE](https://web.archive.org/web/20160304083243/http://www.ine.es/prodyser/micro_epa.htm) y seleccionar el fichero correspondiente al primer trimestre de 2012 (que los impacientes pueden descargar directamente de su [enlace directo](ftp://www.ine.es/temas/epa/datos_1t12.zip)).
 
 Se trata de un fichero comprimido que, obviamente, tenemos que descomprimir, para obtener un fichero de texto llamado `EPAwebT0112` con un contenido prácticamente ininteligible. Haciendo
 

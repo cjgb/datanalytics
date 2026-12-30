@@ -3,8 +3,7 @@ author: Carlos J. Gil Bellosta
 categories:
 - ciencia de datos
 date: 2019-11-26 09:13:00+00:00
-draft: false
-lastmod: '2026-09-04'
+lastmod: '2026-12-30'
 related:
 - 2023-10-19-errores-chatgpt.md
 - 2014-02-27-d-hand-sobre-estadistica-y-mineria-de-datos.md
@@ -23,7 +22,7 @@ _[Mil perdones por utilizar el término ciencia de datos; lo he hecho por darme 
 
 _[Mil perdones por (ab)usar (de) la terminología X.0; de nuevo, lo he hecho por darme a entender sin enredarme en distingos.]_
 
-Todo es un caos y llega alguien con una idea _paretiana_. Por ejemplo, [esta](https://datawookie.netlify.com/blog/2019/10/private-security-and-the-pareto-principle/) (que es la que ha motivado esta entrada). La idea _paretiana_ puede ser usar regresión logística sobre un subconjunto de variables que tienen sentido; o automatizar una serie de _reglas duras_ (sí, unos cuantos _ifs_) que la gente que conoce el asunto saben que funcionan sí o sí. Etc. En resumen, cosas simples, sólidas y efectivas.
+Todo es un caos y llega alguien con una idea _paretiana_. Por ejemplo, [esta](https://datawookie.netlify.com/blog/2019/10/private-security-and-the-pareto-principle/) (que es la que ha motivado esta entrada). La idea _paretiana_ puede ser usar regresión logística sobre un subconjunto de variables que tienen sentido; o automatizar una serie de _reglas duras_ (sí, unos cuantos _ifs_) que la gente que conoce el asunto sabe que funcionan sí o sí. Etc. En resumen, cosas simples, sólidas y efectivas.
 
 Tal es la _ciencia de datos 1.0_. También conocida como recoger la _low hanging fruit_. Que, contra la opinión generalizada, dista mucho de estar ya recogida.
 

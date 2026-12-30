@@ -2,7 +2,7 @@
 author: Carlos J. Gil Bellosta
 categories:
 - cortos
-date: 2026-12-28
+date: 2026-12-29
 description: "Como los rendimientos decrecientes de la investigación en LLMs, la resitencia ludita entre los desarrolladores de Go y el papel de los diseñadores en la era de la IA."
 tags:
 - llms
@@ -11,7 +11,7 @@ tags:
 - videojuegos
 - soberanía tecnológica
 title: 'Notas (49): LLMs y GTA, LLMs y burbujas, LLMs y más cosas'
-url: /2026/12/28/cortos-llms/
+url: /2026/12/29/cortos-llms/
 ---
 
 Para un observador externo, parece una explosión de inteligencia. Pero Luis Garicano y Alex Imas han analizado los dat  os ---en particular, los de METR y los del gasto en I+D de Anthropic--- y han hallado indicios de que las ideas son cada vez más difíciles de encontrar y que [lo que sostiene la aceleración observada desde octubre de 2025 es una inversión que crece aún más rápido](https://www.siliconcontinent.com/p/are-we-approaching-an-intelligence).

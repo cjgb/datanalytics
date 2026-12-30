@@ -5,7 +5,7 @@ categories:
 - finanzas
 - números
 date: 2012-06-27 06:44:12+00:00
-lastmod: '2026-09-24'
+lastmod: '2026-12-30'
 related:
 - 2021-05-12-causalidad-y-paraisos-fiscales.md
 - 2018-04-17-de-espana-a-dinamarca-en-dos-pasos.md
@@ -27,13 +27,12 @@ Nos hemos ocupado previamente de [estas cuestiones](https://datanalytics.com/201
 * Los beneficios sociales y los impuestos directos (IRPF) contribuyeron a reducir la desigualdad; sin embargo, el IVA y los impuestos especiales (sobre la gasolina, el alcohol, etc.) contribuyeron a incrementarlo.
 * El balance entre impuestos pagados y beneficios recibidos fue negativo para los hogares en los dos quintiles superiores y positivo para los de los tres quintiles inferiores.
 
-Además, y efecto de los recortes y la política del nuevo gobierno británico:
+Además, y como efecto de los recortes del nuevo gobierno británico:
 
 * Hubo una caída en la renta disponible entre 2009/10 y 2010/11, siendo el quintil central el más afectado.
 * El porcentaje de la renta disponible afectado por los impuestos indirectos creció con respecto al año anterior, en gran medida a causa de la subida del IVA.
 
-
-El siguiente gráfico muestra mediante un ejemplo el impacto de los impuestos y los beneficios sociales en un hogar concreto
+El siguiente gráfico muestra mediante un ejemplo el impacto de los impuestos y los beneficios sociales en un hogar concreto:
 
 ![](/img/2012/06/impuestos_beneficios.png#center)
 
@@ -45,6 +44,6 @@ Esta otra figura muestra el impacto fiscal según el tipo de impuesto o benefici
 
 ![](/img/2012/06/impacto_desglosado_hogares.png#center)
 
-Los impuestos directos (IRPF) supusieron una media de £19.700 anuales (el 24 % del ingreso bruto) para los hogares del quintil más rico, y de £1.300 anuales (el 10 %) del más pobre. Sin embargo, este último quintil pagó el 31 % de su renta disponible en impuestos indirectos (IVA y demás) mientras que al quintil más rico, estos solo le supusieron el 13 %.
+Los impuestos directos (IRPF) supusieron una media de £19.700 anuales (el 24 % del ingreso bruto) para los hogares del quintil más rico, y de £1.300 anuales (el 10 %) del más pobre. Sin embargo, este último quintil pagó el 31 % de su renta disponible en impuestos indirectos (IVA y demás), mientras que al quintil más rico estos solo le supusieron el 13 %.
 
 Invito a leer el resto del informe. Sobre todo para que [cuando os digan que el gobierno debería hacer esto y aquello](http://www.fedeablogs.net/economia/?p=22399) os hagáis una idea del quintil al que pertenecen quienes lo suscriben o quienes les pagan por suscribirlo.

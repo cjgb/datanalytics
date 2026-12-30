@@ -4,8 +4,7 @@ categories:
 - estadística
 - números
 date: 2011-11-29 06:56:20+00:00
-draft: false
-lastmod: '2026-09-26'
+lastmod: '2026-12-30'
 related:
 - 2013-02-11-voy-a-partir-una-lanza-a-favor-de-rosell-a-cuenta-de-la-epa.md
 - 2015-07-13-casillas-puede-ser-un-portero-mediocre-pero-quienes-analizan-sus-numeros-lo-son-aun-mas.md
@@ -22,7 +21,7 @@ url: /2011/11/29/doping-heroes-patrios-estadistica/
 
 Este verano traté de recorrer en bici la ruta del Viaje a la Alcarria de Cela. No lo acabé porque se lesionó mi compañero a la altura de Pareja y tuvimos que regresar a Madrid en furgoneta. Pero recuerdo que, encarando algún repecho, con la lengua afuera, me comentaba _qué duro es esto de la bici_. Aproveché luego, en la fuente de algún pueblo, con las camisetas empapadas, para comentarle lo despiadado del circunstancial televidente estival, faria en mano, exigiendo a los ciclistas patrios demarres sobrehumanos en el Tourmalet.
 
-No hay como coronar puerto y celebrarlo con pan, vino y macarrones. Pero las exigencias del deporte profesional moderno y los incentivos de toda clase que corrompen su esencia lo exponen a la lacra del _doping_. Mucho se puede hablar al respecto desde muchos puntos de vista, pero en estas páginas lo examinaré desde el estadístico. En particular, trataré de justificar que la frase _me hicieron un control antidoping y dio negativo_ prácticamente no aporta información. Y, como consecuencia _no me dopo porque me dio negativo_ es falaz (que no es lo mismo que falsa).
+No hay como coronar puerto y celebrarlo con pan, vino y macarrones. Pero las exigencias del deporte profesional moderno y los incentivos de toda clase que corrompen su esencia lo exponen a la lacra del _doping_. Mucho se puede hablar al respecto desde multitud de puntos de vista, pero en estas páginas lo examinaré desde el estadístico. En particular, trataré de justificar que la frase _me hicieron un control antidoping y dio negativo_ prácticamente no aporta información. Y, como consecuencia _no me dopo porque me dio negativo_ es falaz (que no es lo mismo que falsa).
 
 El estudio es análogo a otro que realicé hace un tiempo sobre [polígrafos y terrorismo](https://datanalytics.com/2011/09/16/otra-sobre-poligrafos-terrorismo-y-periodistas-anumericos/ ). Supongamos que tenemos 10000 deportistas de los que se dopan, por ejemplo, 50 con una hipotética _hormona X_.
 

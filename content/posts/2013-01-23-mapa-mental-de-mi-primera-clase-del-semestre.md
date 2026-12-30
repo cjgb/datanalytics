@@ -3,8 +3,7 @@ author: Carlos J. Gil Bellosta
 categories:
 - cursos
 date: 2013-01-23 07:17:45+00:00
-draft: false
-lastmod: '2026-10-12'
+lastmod: '2026-12-30'
 related:
 - 2018-04-09-la-intrahistoria-de-mi-libro-de-r.md
 - 2012-01-25-limpieza-de-cartera-y-miscelanea-de-articulos.md
@@ -18,14 +17,13 @@ title: De los datos al conocimiento científico
 url: /2013/01/23/mapa-mental-de-mi-primera-clase-del-semestre/
 ---
 
-Hoy he impartido la primera de mis clases dentro de la asignatura _Data Analysis and Visualization for Environmental Magamement_ del [_Master in Environmental Management_](http://mem.blogs.ie.edu/) del [Instituto de Empresa](http://www.ie.edu/). El tema, _From Data to Scientific Knowledge_, todo en 80 minutos.
+Hoy he impartido la primera de mis clases dentro de la asignatura _Data Analysis and Visualization for Environmental Management_ del [_Master in Environmental Management_](http://mem.blogs.ie.edu/) del [Instituto de Empresa](http://www.ie.edu/). El tema, _From Data to Scientific Knowledge_, todo en 80 minutos.
 
 Así que dando por hecho que mis alumnos acabarán siendo intermediarios entre quienes _fabrican_ ciencia medioambiental y el público general (o ciertas porciones de él), he presentado:
 
 1. La ciencia (experimental) como un proceso en el que las ideas se adaptan a los datos (obtenidos experimentalmente) más que como un conjunto de leyes y _hechos_ fosilizados en libros.
 2. Un repaso de los caveats que afectan al proceso de creación científica: reproducibilidad (y la falta de ella), incentivos perversos, pseudociencia, comparaciones múltiples, sesgo de publicación, etc.
 3. Y, por el camino, algunas indicaciones sobre datos, las licencias que gobiernan su uso, y los mecanismos para su difusión; el papel del _software_ libre (y R, en particular), etc.
-
 
 A continuación, el mapa mental del curso (creado con [FreeMind](http://freemind.sourceforge.net/wiki/index.php/Main_Page)):
 

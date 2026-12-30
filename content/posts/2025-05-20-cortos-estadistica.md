@@ -5,7 +5,7 @@ categories:
 date: 2025-05-20
 description: Unos cuantos apuntes sobre estadística, estadística bayesiana, gráficos
   estadísticos y cuestiones relacionadas con el análisis de datos.
-lastmod: '2026-10-12'
+lastmod: '2026-12-30'
 related:
 - 2023-09-07-problema-modelos-bayesianos-identicabilidad.md
 - 2025-04-22-cortos-stats.md
@@ -23,7 +23,7 @@ Cuando comparo valores reales contra estimados/predichos, tengo la costumbre de 
 
 Hay una diferencia sustancial entre el bayesianismo abstracto y el aplicado (o computacional): el primero siempre habla de aprendizaje secuencial y de encadenamiento de posterioris: la posteriori de un primer estudio con unos datos parciales se convierte automáticamente en la priori de uno posterior con un conjunto de datos adicional. En la versión práctica, solo es posible en ciertos casos concretos (p.e., cuando hay distribuciones conjugadas), pero no en general. En general uno obtiene una _descripción_ de la posteriori en términos de una serie de muestras que no hay forma de utilizar después como priori. Sin embargo, pasan cosas como
 [esta](https://statmodeling.stat.columbia.edu/2025/05/13/chaining-bayes-priors-from-posteriors/) o
-[esta](https://statmodeling.stat.columbia.edu/2025/05/15/using-stan-to-do-sequential-bayesian-updating/.)
+[esta](https://statmodeling.stat.columbia.edu/2025/05/15/using-stan-to-do-sequential-bayesian-updating/).
 
 [Aquí](https://statmodeling.stat.columbia.edu/2025/03/20/why-i-use-the-term-forking-paths/), alguien propone una alternativa al término _caminos que se bifurcan_ (en inglés, _forking paths_). Uno de los argumentos que esgrime para dejar de usar la expresión es que solo _resuena_ en quienes han leído a Borges. Aquí nos gusta _particularmente_ por eso.
 

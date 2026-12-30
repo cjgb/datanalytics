@@ -4,7 +4,7 @@ categories:
 - charlas
 - estadística
 date: 2017-10-09 08:13:34+00:00
-lastmod: '2026-11-23'
+lastmod: '2026-12-30'
 related:
 - 2021-05-04-mas-sobre-si-la-estadistica-es-una-ciencia.md
 - 2011-03-15-metodologia-casuistica-y-tipologia.md
@@ -25,13 +25,13 @@ Abundo aquí en un punto polémico de [mi charla de Pamplona](https://datanalyti
 
 Pero es conveniente comenzar por el concepto de _técnica_. Que el DRAE define horripilantemente:
 
->Conjunto de procedimientos y recursos de que se sirve una ciencia o un arte.
+> Conjunto de procedimientos y recursos de que se sirve una ciencia o un arte.
 
 Y no, no, no... No solo las ciencias o las artes se sirven de técnicas para alcanzar sus fines. También los homeópatas, los curanderos, los chamanes, los echadores de cartas, etc. se sirven de técnicas sin que su actividad pueda calificarse de ciencia (¿o es que se trata de _artes_?).
 
 La que propuse en la charla (que convengo, tiene poca gracia y pudiera afinarse más) era:
 
->Conjunto de procedimientos y recursos que se usan para alcanzar un objetivo.
+> Conjunto de procedimientos y recursos que se usan para alcanzar un objetivo.
 
 De manera que pudiese comprender esos procedimientos, a veces complicadísimos y sofisticadísimos, que ponen en práctica adivinadores o _científicos de datos_.
 
@@ -42,3 +42,7 @@ La medicina (o su práctica) es una tecnología que usa resultados de la biolog�
 Lo mismo pasa con la ingeniería, otra tecnología. Espero que el lector sepa reconstruir el párrafo anterior aplicándolo en este ejemplo mutando el _mutandis_ y solo él.
 
 De la estadística como tecnología hablaré en otra ocasión. Y también queda pendiente una teoría de la ciencia, con la que tal vez me atreva también próximamente.
+
+## Coda
+
+Releyendo posteriormente la entrada, temo haber juzgado demasiado estrictamente la definición del DRAE. Según él, la acepción interesante de «arte», la cuarta que ofrece, es «conjunto de preceptos y reglas necesarios para hacer algo». Salvo que se interprete «necesario» en términos estrictos, cualquier cosa cabe.

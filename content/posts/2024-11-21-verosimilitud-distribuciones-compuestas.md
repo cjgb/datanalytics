@@ -3,7 +3,7 @@ author: Carlos J. Gil Bellosta
 categories:
 - estadística
 date: 2024-11-21
-lastmod: '2025-09-29'
+lastmod: '2026-12-30'
 related:
 - 2017-04-12-experimentos-con-extremely-small-data-la-media-muestral-de-pocas-betas.md
 - 2011-01-10-c2bfuna-caida-demasiado-drastica-de-la-varianza.md
@@ -33,4 +33,4 @@ $$\prod_{i = 1}^n f_\alpha(x_i) \prod_{i = 1}^m p_\beta(y_i)?$$
 
 (Esta cuestión surge, por ejemplo, en el análisis de la supervivencia cuando hay censura.)
 
-Pues sí, sigue siendo cierto. Había visto aplicar esto en varias partes sin la mayor discusión al respecto pese a no ser enteramente evidente. Una demostración (o justificación razonada) puede encontrarse [aquí](https://stats.stackexchange.com/questions/248476/maximum-likelihood-function-for-mixed-type-distribution).
+Pues sí, sigue siendo cierto. Había visto aplicar esto en varias partes sin justificación expresa, pese a no ser enteramente evidente. Una demostración (o justificación razonada) puede encontrarse [aquí](https://stats.stackexchange.com/questions/248476/maximum-likelihood-function-for-mixed-type-distribution).
